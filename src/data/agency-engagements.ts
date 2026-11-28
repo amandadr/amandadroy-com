@@ -27,7 +27,7 @@ export const agencyEngagements: Project[] = [
     engagementType: "agency",
     deliveryStatus: "recommendation",
     visibility: "anonymized",
-    relatedProjectSlugs: ["macmillan-search-practice", "enterprise-migration-qa"],
+    relatedProjectSlugs: ["technical-audit-methodology", "enterprise-migration-qa"],
     outcomes: [
       "Documented rendering and discoverability constraints across a large product URL inventory",
       "Recommended Next.js capabilities (SSR/SSG/hybrid) mapped to marketplace templates",
@@ -95,7 +95,7 @@ export const agencyEngagements: Project[] = [
     engagementType: "agency",
     deliveryStatus: "delivered",
     visibility: "anonymized",
-    relatedProjectSlugs: ["seo-rankings-report", "macmillan-search-practice"],
+    relatedProjectSlugs: ["seo-rankings-report", "technical-audit-methodology"],
     outcomes: [
       "226% average organic click growth across 18 written or refreshed SaaS pages over six months",
       "Monthly winners/losers loop that set the next round of refreshes",
@@ -164,7 +164,7 @@ export const agencyEngagements: Project[] = [
     engagementType: "agency",
     deliveryStatus: "delivered",
     visibility: "anonymized",
-    relatedProjectSlugs: ["macmillan-search-practice", "technical-audit-methodology"],
+    relatedProjectSlugs: ["technical-audit-methodology"],
     outcomes: [
       "QA across 224 internal URLs with no 4xx/5xx, redirect chains or loops in the measured set",
       "Documented remaining redirect, sitemap and hreflang issues for remediation",
@@ -239,10 +239,7 @@ export const agencyEngagements: Project[] = [
     engagementType: "agency",
     deliveryStatus: "delivered",
     visibility: "anonymized",
-    relatedProjectSlugs: [
-      "macmillan-search-practice",
-      "llm-evaluation-practice",
-    ],
+    relatedProjectSlugs: ["technical-audit-methodology", "llm-evaluation-practice"],
     outcomes: [
       "Roughly 3× editorial production capacity with human review retained",
       "Pipeline from podcast audio to Squarespace CMS preparation",

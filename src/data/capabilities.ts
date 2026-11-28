@@ -48,7 +48,7 @@ export const capabilities: Capability[] = [
     tools: ["LLM APIs", "Evaluation", "Entity architecture"],
     projectSlugs: [
       "editorial-workflow-automation",
-      "macmillan-search-practice",
+      "technical-audit-methodology",
       "manny-roy-consulting",
       "rfp-finder",
     ],

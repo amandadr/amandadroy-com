@@ -19,12 +19,12 @@ export default function LabPage() {
       <Hero
         eyebrow="Lab"
         headline="Prototypes, demos and research builds"
-        subtext="Astro demos, Next.js theme experiments and a local bird-feeder detection pipeline. Each one is labelled by status."
+        subtext="Experiments, prototypes and things I've built to understand something better—kept separate from client outcomes."
       />
       <section className="mrc-section section-light gh-outer" aria-labelledby="lab-list">
         <div className="gh-inner">
           <SectionHeader
-            heading="Experiments"
+            heading="Independent builds, experiments and archive"
             headingId="lab-list"
             spacing="tight"
           />

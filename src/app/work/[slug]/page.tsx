@@ -6,12 +6,17 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProjectBreadcrumbs } from "@/components/ProjectBreadcrumbs";
 import { Prose } from "@/components/Prose";
 import { TechList } from "@/components/TechList";
+import { getExperience } from "@/data/experiences";
 import {
   categoryLabels,
   getProject,
   projects,
 } from "@/data/projects";
-import { getRedirectTarget, PROJECT_REDIRECTS } from "@/data/redirects";
+import {
+  getRedirectTarget,
+  PROJECT_REDIRECTS,
+  resolveRedirectHref,
+} from "@/data/redirects";
 import { ANONYMIZED_DISCLOSURE, PERSON_ID, SITE_NAME, SITE_URL } from "@/data/site";
 
 type PageProps = {
@@ -27,12 +32,15 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
   const redirectTo = getRedirectTarget(params.slug);
   if (redirectTo) {
-    const target = getProject(redirectTo);
+    const href = resolveRedirectHref(redirectTo);
+    const target = redirectTo.startsWith("/")
+      ? undefined
+      : getProject(redirectTo);
     return {
       title: target?.title ?? "Moved",
       description: target?.summary,
       robots: { index: false, follow: true },
-      alternates: { canonical: `/work/${redirectTo}/` },
+      alternates: { canonical: href },
     };
   }
 
@@ -71,19 +79,21 @@ const REQUIRED_CASE_KEYS: (keyof typeof CASE_LABELS)[] = [
 export default function ProjectPage({ params }: PageProps) {
   const redirectTo = getRedirectTarget(params.slug);
   if (redirectTo) {
-    const target = getProject(redirectTo);
-    const href = `/work/${redirectTo}/`;
+    const href = resolveRedirectHref(redirectTo);
+    const target = redirectTo.startsWith("/")
+      ? undefined
+      : getProject(redirectTo);
     return (
       <article className="mrc-section section-light gh-outer">
         <div className="gh-inner mrc-prose">
-          <h1 className="mrc-hero-headline">This case study moved</h1>
+          <h1 className="mrc-hero-headline">This page moved</h1>
           <p className="mrc-lede">
             {target
               ? `The content now lives under ${target.title}.`
-              : "The content has been merged into another case study."}
+              : "This overview now lives on the MacMillan Search experience hub."}
           </p>
           <p>
-            <Link href={href}>Continue to the updated case study →</Link>
+            <Link href={href}>Continue →</Link>
           </p>
           <script
             dangerouslySetInnerHTML={{
@@ -98,9 +108,14 @@ export default function ProjectPage({ params }: PageProps) {
   const project = getProject(params.slug);
   if (!project) notFound();
 
+  const experience =
+    project.experienceId && project.experienceId !== "lab"
+      ? getExperience(project.experienceId)
+      : undefined;
+
   const related = (project.relatedProjectSlugs ?? [])
     .map((slug) => getProject(slug))
-    .filter(Boolean);
+    .filter((item) => item && item.slug !== "macmillan-search-practice");
 
   const pageTitle = project.headline ?? project.title;
   const showProductName = Boolean(project.headline && project.headline !== project.title);
@@ -256,9 +271,15 @@ export default function ProjectPage({ params }: PageProps) {
             </section>
           ) : null}
 
-          <p style={{ marginTop: "2.5rem" }}>
-            <Link href="/work/">← All work</Link>
-          </p>
+          <div className="mrc-link-row" style={{ marginTop: "2.5rem" }}>
+            {experience ? (
+              <Link href={experience.href}>Back to {experience.title}</Link>
+            ) : project.experienceId === "lab" ? (
+              <Link href="/lab/">Back to Lab</Link>
+            ) : null}
+            <Link href="/work/">Browse all work</Link>
+            <Link href="/about/#contact">Discuss my experience</Link>
+          </div>
         </div>
       </article>
     </>

@@ -1,173 +1,74 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CvRequestCallout } from "@/components/CvRequestCallout";
+import { ExperienceCard } from "@/components/ExperienceCard";
 import { Hero } from "@/components/Hero";
-import { HighlightText } from "@/components/HighlightText";
 import { SectionHeader } from "@/components/SectionHeader";
-import { education, experience } from "@/data/experience";
-import { CV_REQUEST_MAILTO } from "@/data/site";
+import { experiences } from "@/data/experiences";
 
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Career history and education for Manny Roy—agency SEO, consulting, applied AI training and development. Request a current CV by email.",
+    "Professional contexts for Manny Roy—MacMillan Search, Manny Roy Consulting, applied AI education, Organized Chaos Arts and LLM evaluation.",
   alternates: { canonical: "/experience/" },
 };
 
 export default function ExperiencePage() {
+  const featured = experiences.filter((item) => item.featured);
+  const compact = experiences.filter((item) => !item.featured);
+
   return (
     <>
       <Hero
         eyebrow="Experience"
-        headline="Where I've worked"
-        subtext="Independent consulting since 2023, agency SEO at MacMillan Search, accredited AI training and LLM evaluation."
-        primaryHref={CV_REQUEST_MAILTO}
-        primaryText="Request CV by email"
+        headline="Professional experience"
+        subtext="Choose a professional chapter. Each hub connects roles to the engagements and artifacts that demonstrate the work—not a résumé dump of every duty."
+        primaryHref="/about/#contact"
+        primaryText="Get in touch"
         secondaryHref="/work/"
-        secondaryText="View case studies"
+        secondaryText="Browse selected work"
       />
 
       <section
-        className="mrc-section section-light gh-outer mrc-print-profile"
-        aria-labelledby="profile"
-      >
-        <div className="gh-inner">
-          <SectionHeader
-            heading="Professional profile"
-            headingId="profile"
-            intro="A quick scan for hiring conversations. Email for a role-specific CV."
-            spacing="tight"
-          />
-          <div className="mrc-table-wrap">
-            <table className="mrc-table mrc-profile-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Specialization</th>
-                  <td>Technical SEO &amp; software development</td>
-                </tr>
-                <tr>
-                  <th scope="row">Experience</th>
-                  <td>3+ years across agency and consulting environments</td>
-                </tr>
-                <tr>
-                  <th scope="row">Industries</th>
-                  <td>B2B SaaS, AI, marketplaces, e-commerce and enterprise</td>
-                </tr>
-                <tr>
-                  <th scope="row">Core technologies</th>
-                  <td>Next.js, React, Python, SQL, WordPress</td>
-                </tr>
-                <tr>
-                  <th scope="row">Location</th>
-                  <td>Atlantic Canada · Remote</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mrc-profile-cv-note">
-            A current, role-specific CV is available by email.{" "}
-            <a href={CV_REQUEST_MAILTO}>Request a CV</a>
-          </p>
-        </div>
-      </section>
-
-      <section
         className="mrc-section section-light gh-outer"
-        aria-labelledby="career"
+        aria-labelledby="experience-directory"
       >
-        <div className="gh-inner mrc-stack mrc-stack--xl">
+        <div className="gh-inner mrc-stack mrc-stack--l">
           <SectionHeader
-            heading="Career"
-            headingId="career"
-            intro="Linked terms open the full case study."
+            heading="Professional contexts"
+            headingId="experience-directory"
+            intro="MacMillan and consulting get the larger cards; education, co-founder and evaluation work stay compact."
             spacing="tight"
           />
-          {experience.map((item) => (
-            <article
-              key={`${item.company}-${item.title}`}
-              className="mrc-experience-item"
-            >
-              <h3>
-                {item.title}
-                <br />
-                <span className="mrc-experience-item__org">
-                  {item.companyUrl ? (
-                    <a
-                      href={item.companyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.company}
-                    </a>
-                  ) : (
-                    item.company
-                  )}
-                </span>
-              </h3>
-              <p className="mrc-experience-item__meta">{item.years}</p>
-              <p>{item.summary}</p>
-              {item.highlights?.length ? (
-                <ul>
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight.text}>
-                      <HighlightText
-                        text={highlight.text}
-                        href={highlight.href}
-                        linkText={highlight.linkText}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </article>
-          ))}
+          <div className="mrc-experience-grid mrc-experience-grid--featured">
+            {featured.map((experience) => (
+              <ExperienceCard key={experience.id} experience={experience} />
+            ))}
+          </div>
+          <div className="mrc-experience-grid">
+            {compact.map((experience) => (
+              <ExperienceCard
+                key={experience.id}
+                experience={experience}
+                compact
+              />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section
-        className="mrc-section section-surface gh-outer"
-        aria-labelledby="education"
-      >
-        <div className="gh-inner mrc-stack mrc-stack--xl">
+      <section className="mrc-section section-surface gh-outer" aria-labelledby="experience-contact">
+        <div className="gh-inner mrc-stack mrc-stack--m">
           <SectionHeader
-            heading="Education"
-            headingId="education"
-            intro="A full-stack diploma for the build side; an English degree for the writing side."
+            heading="Next step"
+            headingId="experience-contact"
+            intro="Interested in a particular role or project? Get in touch. Education credentials live on About."
             spacing="tight"
           />
-          {education.map((item) => (
-            <article
-              key={`${item.company}-${item.title}`}
-              className="mrc-experience-item"
-            >
-              <h3>
-                {item.title}
-                <br />
-                <span className="mrc-experience-item__org">
-                  {item.companyUrl ? (
-                    <a
-                      href={item.companyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.company}
-                    </a>
-                  ) : (
-                    item.company
-                  )}
-                </span>
-              </h3>
-              <p className="mrc-experience-item__meta">{item.years}</p>
-              <p>{item.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        className="mrc-section section-surface gh-outer mrc-print-hide"
-        aria-label="CV request"
-      >
-        <div className="gh-inner">
+          <div className="mrc-link-row">
+            <Link href="/about/#contact">Get in touch</Link>
+            <Link href="/about/">About & education</Link>
+          </div>
           <CvRequestCallout headingId="experience-cv-request" />
         </div>
       </section>

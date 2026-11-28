@@ -1,35 +1,33 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Hero } from "@/components/Hero";
 import { SectionHeader } from "@/components/SectionHeader";
 import { WorkDirectory } from "@/components/WorkDirectory";
-import { getLabProjects, getWorkIndexProjects } from "@/data/projects";
+import { getLabProjects, getProfessionalWorkProjects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Technical projects across professional engagements, tools, independent builds and earlier development work by Manny Roy.",
+    "Cross-context directory of professional engagements and artifacts by Manny Roy—filter by focus or experience.",
   alternates: { canonical: "/work/" },
 };
 
 export default function WorkIndexPage() {
-  const directory = getWorkIndexProjects().map((project) => ({
+  const directory = getProfessionalWorkProjects().map((project) => ({
     ...project,
-    // Keep the client filter payload lean; case-study prose stays on project pages.
     overview: undefined,
     caseStudy: undefined,
     sections: undefined,
     blocks: undefined,
     decisionNote: undefined,
-    outcomes: undefined,
   }));
-  const workCount = directory.length;
 
   return (
     <>
       <Hero
         eyebrow="Work"
-        headline="Search systems, commerce builds and publishing tools"
-        subtext="Agency engagements, consulting builds, open-source tools and earlier projects. Each case study covers the problem, my role, the constraints and the result."
+        headline="Work"
+        subtext="The same experience-owned records, cross-sectioned for hiring managers who know which capability they want to examine. Archive and lab experiments stay on Lab by default."
       />
 
       <section
@@ -38,12 +36,14 @@ export default function WorkIndexPage() {
       >
         <div className="gh-inner mrc-stack mrc-stack--l">
           <SectionHeader
-            heading="Work directory"
+            heading="Directory"
             headingId="work-directory"
-            intro={`${workCount} projects. Filter by discipline, or browse the full list.`}
+            intro={`${directory.length} professional projects. Filter by focus or experience; shareable URL state.`}
             spacing="tight"
           />
-          <WorkDirectory projects={directory} />
+          <Suspense fallback={<p>Loading directory…</p>}>
+            <WorkDirectory projects={directory} />
+          </Suspense>
         </div>
       </section>
 
@@ -52,10 +52,10 @@ export default function WorkIndexPage() {
           <SectionHeader
             heading="Lab"
             headingId="lab-note"
-            intro={`${getLabProjects().length} experiments and prototypes, each labelled by status.`}
+            intro={`${getLabProjects().length} experiments and prototypes—kept separate from professional delivery.`}
             layout="split"
             linkHref="/lab/"
-            linkText="Visit the lab"
+            linkText="Explore the Lab"
           />
         </div>
       </section>

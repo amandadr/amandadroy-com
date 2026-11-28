@@ -11,14 +11,21 @@ function endOfYearFromLabel(year: string): Date {
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUpdated = new Date(`${SITE_CONTENT_UPDATED}T00:00:00.000Z`);
 
-  const staticRoutes = ["", "/work/", "/experience/", "/lab/", "/about/"].map(
-    (path) => ({
-      url: `${SITE_URL}${path}`,
-      lastModified: siteUpdated,
-      changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : 0.8,
-    }),
-  );
+  const staticRoutes = [
+    "",
+    "/work/",
+    "/experience/",
+    "/experience/macmillan-search/",
+    "/experience/manny-roy-consulting/",
+    "/experience/applied-ai-education/",
+    "/lab/",
+    "/about/",
+  ].map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: siteUpdated,
+    changeFrequency: "monthly" as const,
+    priority: path === "" ? 1 : path.startsWith("/experience/") ? 0.85 : 0.8,
+  }));
 
   const projectRoutes = projects.map((project) => ({
     url: `${SITE_URL}/work/${project.slug}/`,

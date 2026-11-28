@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { CvRequestCallout } from "@/components/CvRequestCallout";
 import { Hero } from "@/components/Hero";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -18,8 +17,12 @@ export default function AboutPage() {
     <>
       <Hero
         eyebrow="About"
-        headline="Search, software and the systems in between"
+        headline="Curiosity, clarity and useful systems"
         subtext={SITE_HERO_LEDE}
+        primaryHref="/experience/"
+        primaryText="Explore my experience"
+        secondaryHref="/about/#contact"
+        secondaryText="Get in touch"
       />
 
       <section className="mrc-section section-light gh-outer" aria-labelledby="background">
@@ -82,24 +85,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mrc-section section-surface gh-outer" aria-labelledby="contact">
+      <section
+        id="contact"
+        className="mrc-section section-surface gh-outer"
+        aria-labelledby="contact-heading"
+      >
         <div className="gh-inner mrc-stack mrc-stack--l">
           <SectionHeader
-            heading="Contact"
-            headingId="contact"
-            intro="Email is the quickest way to reach me about roles or collaborations. Consulting projects go through mannyroy.com."
+            heading="Let's connect"
+            headingId="contact-heading"
+            intro="Hiring and professional collaboration welcome. Visible email below; consulting inquiries go through mannyroy.com."
           />
           <div className="mrc-cluster">
             <a className="button mrc-btn-primary" href={`mailto:${EMAIL}`}>
-              {EMAIL}
+              Email me
+            </a>
+            <a className="button mrc-btn-secondary" href={SOCIAL.linkedin}>
+              LinkedIn
+            </a>
+            <a className="button mrc-btn-secondary" href={SOCIAL.github}>
+              GitHub
             </a>
             <a className="button mrc-btn-secondary" href={SOCIAL.mrc}>
-              Manny Roy Consulting
+              Consulting inquiries
             </a>
-            <Link className="button mrc-btn-secondary" href="/work/">
-              Selected work
-            </Link>
           </div>
+          <p>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </p>
           <CvRequestCallout headingId="about-cv-request" compact />
         </div>
       </section>

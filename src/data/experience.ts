@@ -75,7 +75,7 @@ export const experience: ExperienceItem[] = [
       },
       {
         text: "**18-page** pillar-and-cluster content framework for an AI customer-support platform",
-        href: "/work/macmillan-search-practice/",
+        href: "/experience/macmillan-search/",
         linkText: "pillar-and-cluster content framework",
       },
       {
@@ -85,17 +85,17 @@ export const experience: ExperienceItem[] = [
       },
       {
         text: "Entertainment-data content consolidation and film/TV subdomain strategy",
-        href: "/work/macmillan-search-practice/",
+        href: "/experience/macmillan-search/",
         linkText: "content consolidation",
       },
       {
         text: "Webflow architecture, UI/UX and publishing for an AI software platform",
-        href: "/work/macmillan-search-practice/",
+        href: "/experience/macmillan-search/",
         linkText: "Webflow architecture",
       },
       {
         text: "Owned The B2B SEO newsletter and blog for a professional search audience",
-        href: "/work/macmillan-search-practice/",
+        href: "/experience/macmillan-search/",
         linkText: "The B2B SEO",
       },
     ],

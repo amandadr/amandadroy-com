@@ -1,33 +1,48 @@
 import Link from "next/link";
-import type { CapabilityId, Project } from "@/lib/types";
-
-const CAPABILITY_LABELS: Record<CapabilityId, string> = {
-  "technical-search": "Technical SEO",
-  "web-engineering": "Web engineering",
-  "data-automation": "Data & automation",
-  "applied-ai-geo": "Applied AI",
-};
+import { EXPERIENCE_LABELS, getExperience } from "@/data/experiences";
+import { getProject } from "@/data/projects";
+import type { Project } from "@/lib/types";
 
 type ProjectBreadcrumbsProps = {
   project: Project;
 };
 
 export function ProjectBreadcrumbs({ project }: ProjectBreadcrumbsProps) {
-  const primaryCapability = project.capabilities[0];
+  const experience =
+    project.experienceId && project.experienceId !== "lab"
+      ? getExperience(project.experienceId)
+      : undefined;
+  const parent = project.parentEngagementSlug
+    ? getProject(project.parentEngagementSlug)
+    : undefined;
 
   return (
     <nav className="mrc-breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li>
-          <Link href="/work/">Work</Link>
+          <Link href="/experience/">Experience</Link>
         </li>
-        {primaryCapability ? (
+        {experience ? (
           <li>
-            <Link href="/work/">{CAPABILITY_LABELS[primaryCapability]}</Link>
+            <Link href={experience.href}>{experience.title}</Link>
+          </li>
+        ) : project.experienceId === "lab" ? (
+          <li>
+            <Link href="/lab/">Lab</Link>
+          </li>
+        ) : null}
+        {parent ? (
+          <li>
+            <Link href={`/work/${parent.slug}/`}>{parent.title}</Link>
           </li>
         ) : null}
         <li aria-current="page">{project.title}</li>
       </ol>
     </nav>
   );
+}
+
+export function experienceLabelFor(project: Project): string | null {
+  if (!project.experienceId) return null;
+  return EXPERIENCE_LABELS[project.experienceId];
 }

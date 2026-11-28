@@ -36,10 +36,7 @@ export const practiceEngagements: Project[] = [
     engagementType: "agency",
     deliveryStatus: "delivered",
     visibility: "public",
-    relatedProjectSlugs: [
-      "macmillan-search-practice",
-      "enterprise-migration-qa",
-    ],
+    relatedProjectSlugs: ["technical-audit-methodology", "enterprise-migration-qa"],
     outcomes: [
       "Repeatable audit → recommendation → reporting loop across diverse architectures",
       "Findings carried into content, IA and web-strategy opportunities",
@@ -104,10 +101,7 @@ export const practiceEngagements: Project[] = [
     engagementType: "educational",
     deliveryStatus: "delivered",
     visibility: "public",
-    relatedProjectSlugs: [
-      "editorial-workflow-automation",
-      "applied-ai-microcredential",
-    ],
+    relatedProjectSlugs: ["editorial-workflow-automation", "applied-ai-microcredential"],
     outcomes: [
       "Multi-year LLM output evaluation across reasoning and coding tasks",
       "Prompt and evaluation-approach refinement for accuracy-sensitive judgments",

@@ -1,25 +1,23 @@
 import Link from "next/link";
 import { CaseRow } from "@/components/CaseRow";
+import { ExperienceCard } from "@/components/ExperienceCard";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeader } from "@/components/SectionHeader";
-import { capabilities } from "@/data/capabilities";
-import { getFeaturedProjects, getLabProjects, getProject } from "@/data/projects";
-import { CvRequestCallout } from "@/components/CvRequestCallout";
+import { experiences } from "@/data/experiences";
+import { HOME_METRICS } from "@/data/metrics";
+import { getHomeSelectedWork } from "@/data/projects";
 import {
-  CV_REQUEST_MAILTO,
   PERSON_ID,
-  SITE_HERO_LEDE,
-  SITE_HERO_META,
-  SITE_METRICS,
   SITE_NAME,
   SITE_URL,
   SOCIAL,
 } from "@/data/site";
 
 export default function HomePage() {
-  const featured = getFeaturedProjects().slice(0, 6);
-  const labPreview = getLabProjects().slice(0, 3);
+  const selected = getHomeSelectedWork();
+  const featuredExperiences = experiences.filter((item) => item.featured);
+  const compactExperiences = experiences.filter((item) => !item.featured);
 
   return (
     <>
@@ -39,22 +37,19 @@ export default function HomePage() {
       />
 
       <Hero
-        eyebrow="Technical SEO · Software development · Automation"
+        eyebrow="Technical SEO · Web engineering · Search intelligence"
         headline="Building systems that are easier to find, use and maintain."
-        subtext={`${SITE_HERO_LEDE} ${SITE_HERO_META}`}
-        primaryHref="/work/"
-        primaryText="View case studies"
-        secondaryHref={CV_REQUEST_MAILTO}
-        secondaryText="Request CV by email"
+        subtext="I diagnose search and technology problems, implement practical improvements and build reusable workflows. Based in Prince Edward Island, Canada · remote opportunities · 3+ years combined agency and consulting experience."
+        primaryHref="/experience/"
+        primaryText="Explore my experience"
+        secondaryHref="/work/"
+        secondaryText="Browse selected work"
       />
 
-      <section
-        className="section-light gh-outer"
-        aria-label="Selected outcomes"
-      >
+      <section className="section-light gh-outer" aria-label="Selected impact">
         <div className="gh-inner">
           <div className="mrc-metrics">
-            {SITE_METRICS.map((metric) => (
+            {HOME_METRICS.map((metric) => (
               <div key={metric.label} className="mrc-metric">
                 {metric.href ? (
                   <Link href={metric.href} className="mrc-metric__link">
@@ -70,40 +65,35 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <div className="mrc-profile-row mrc-cluster">
-            <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-            <a href={`mailto:${SOCIAL.email.replace("mailto:", "")}`}>
-              Contact
-            </a>
-            <a href={SOCIAL.mrc} target="_blank" rel="noopener noreferrer">
-              Manny Roy Consulting
-            </a>
-          </div>
         </div>
       </section>
 
       <section
         className="mrc-section section-light gh-outer"
-        aria-labelledby="featured-work"
+        aria-labelledby="home-experience"
       >
-        <div className="gh-inner">
+        <div className="gh-inner mrc-stack mrc-stack--l">
           <SectionHeader
-            heading="Selected work"
-            headingId="featured-work"
-            intro="Search tooling, commerce builds, agency SEO and applied AI. Each case study covers the problem, my role, the trade-offs and what changed."
+            heading="Professional experience"
+            headingId="home-experience"
+            intro="Contexts first—then the engagements inside them."
             layout="split"
-            linkHref="/work/"
-            linkText="All work"
+            linkHref="/experience/"
+            linkText="All experiences"
             spacing="tight"
           />
-          <div className="mrc-case-list">
-            {featured.map((project) => (
-              <CaseRow key={project.slug} project={project} />
+          <div className="mrc-experience-grid mrc-experience-grid--featured">
+            {featuredExperiences.map((experience) => (
+              <ExperienceCard key={experience.id} experience={experience} />
+            ))}
+          </div>
+          <div className="mrc-experience-grid">
+            {compactExperiences.map((experience) => (
+              <ExperienceCard
+                key={experience.id}
+                experience={experience}
+                compact
+              />
             ))}
           </div>
         </div>
@@ -111,90 +101,48 @@ export default function HomePage() {
 
       <section
         className="mrc-section section-surface gh-outer"
-        aria-labelledby="capabilities"
+        aria-labelledby="home-selected-work"
       >
         <div className="gh-inner">
           <SectionHeader
-            heading="Areas of practice"
-            headingId="capabilities"
-            intro="The four disciplines I combine on most projects, with examples of each."
-            width="wide"
+            heading="Selected work"
+            headingId="home-selected-work"
+            intro="Four evidence cards with parent context on every row."
+            layout="split"
+            linkHref="/work/"
+            linkText="Browse all work"
             spacing="tight"
           />
-          <div className="mrc-grid mrc-grid--auto mrc-grid--gap-m">
-            {capabilities.map((capability) => (
-              <article key={capability.id} className="mrc-capability">
-                <h3>{capability.title}</h3>
-                <p>{capability.description}</p>
-                <ul className="mrc-capability-tools">
-                  {capability.tools.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-                <div className="mrc-link-row">
-                  {capability.projectSlugs.map((slug) => {
-                    const project = getProject(slug);
-                    if (!project) return null;
-                    return (
-                      <Link key={slug} href={`/work/${slug}/`}>
-                        {project.title}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </article>
+          <div className="mrc-case-list">
+            {selected.map((project) => (
+              <CaseRow key={project.slug} project={project} />
             ))}
           </div>
-        </div>
-      </section>
-
-      <section
-        className="mrc-section section-light gh-outer"
-        aria-labelledby="lab-preview"
-      >
-        <div className="gh-inner">
-          <SectionHeader
-            heading="From the lab"
-            headingId="lab-preview"
-            intro="Smaller builds where I try new tools and techniques before using them on client work."
-            layout="split"
-            linkHref="/lab/"
-            linkText="Visit the lab"
-            spacing="tight"
-          />
-          <ul className="mrc-lab-preview">
-            {labPreview.map((project) => (
-              <li key={project.slug}>
-                <Link href={`/work/${project.slug}/`}>{project.title}</Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
       <section
         className="mrc-closing section-light gh-outer"
-        aria-labelledby="home-cta"
+        aria-labelledby="home-closing"
       >
         <div className="gh-inner mrc-stack mrc-stack--l">
           <SectionHeader
-            heading="Get in touch"
-            headingId="home-cta"
-            intro="Hiring for an SEO, web or automation role? Email is the fastest way to reach me. For consulting projects, start at mannyroy.com."
+            heading="Curiosity, clarity and useful systems"
+            headingId="home-closing"
+            intro="I care about puzzles, accessible knowledge, autonomy and making other people's work easier—details live on About."
             spacing="tight"
           />
           <div className="mrc-cluster">
-            <a className="button mrc-btn-primary" href={SOCIAL.email}>
+            <Link className="button mrc-btn-primary" href="/about/">
+              More about me
+            </Link>
+            <Link className="button mrc-btn-secondary" href="/about/#contact">
+              Get in touch
+            </Link>
+            <a className="button mrc-btn-secondary" href={SOCIAL.email}>
               Email
             </a>
-            <a className="button mrc-btn-secondary" href={SOCIAL.linkedin}>
-              LinkedIn
-            </a>
-            <a className="button mrc-btn-secondary" href={SOCIAL.github}>
-              GitHub
-            </a>
           </div>
-          <CvRequestCallout headingId="home-cv-request" compact />
         </div>
       </section>
     </>

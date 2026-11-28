@@ -1,6 +1,20 @@
 import { agencyEngagements } from "@/data/agency-engagements";
 import { practiceEngagements } from "@/data/practice-engagements";
-import type { Project } from "@/lib/types";
+import { PROJECT_CONTEXT } from "@/data/project-context";
+import type { ExperienceId, FocusId, Project } from "@/lib/types";
+
+function withContext(project: Project): Project {
+  const patch = PROJECT_CONTEXT[project.slug];
+  if (!patch) return project;
+  return {
+    ...project,
+    experienceId: project.experienceId ?? patch.experienceId,
+    kind: project.kind ?? patch.kind,
+    focus: project.focus ?? patch.focus,
+    parentEngagementSlug:
+      project.parentEngagementSlug ?? patch.parentEngagementSlug,
+  };
+}
 
 const catalog: Project[] = [
   {
@@ -35,7 +49,7 @@ const catalog: Project[] = [
     engagementType: "open-source",
     deliveryStatus: "live",
     visibility: "public",
-    relatedProjectSlugs: ["b2b-saas-organic-growth", "macmillan-search-practice"],
+    relatedProjectSlugs: ["b2b-saas-organic-growth", "technical-audit-methodology"],
     repository: "https://github.com/amandadr/seo-rankings-report",
     outcomes: [
       "Page- and query-level winners/losers comparisons from Search Console",
@@ -845,7 +859,7 @@ export const projects: Project[] = [
   ...agencyEngagements,
   ...practiceEngagements,
   ...catalog,
-];
+].map(withContext);
 
 export const categoryLabels: Record<Project["category"], string> = {
   professional: "Professional work",
@@ -879,6 +893,39 @@ export function getFeaturedProjects(): Project[] {
   return projects
     .filter((project) => project.featured)
     .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
+}
+
+/** Homepage selected-work set (spec §4.1). */
+export function getHomeSelectedWork(): Project[] {
+  const preferred = [
+    "b2b-saas-organic-growth",
+    "good-robot-brewing",
+    "seo-rankings-report",
+    "editorial-workflow-automation",
+  ];
+  return preferred
+    .map((slug) => getProject(slug))
+    .filter((project): project is Project => Boolean(project));
+}
+
+export function getProjectsByExperience(experienceId: ExperienceId): Project[] {
+  return projects.filter((project) => project.experienceId === experienceId);
+}
+
+export function getProjectsByFocus(focus: FocusId): Project[] {
+  return projects.filter((project) => project.focus?.includes(focus));
+}
+
+/** Default Work directory: professional engagements and artifacts (no lab/archive). */
+export function getProfessionalWorkProjects(): Project[] {
+  return getWorkIndexProjects().filter((project) => {
+    if (project.slug === "macmillan-search-practice") return false;
+    if (project.lab || project.category === "lab" || project.category === "archive") {
+      return false;
+    }
+    if (project.experienceId === "lab") return false;
+    return true;
+  });
 }
 
 export function getProjectsByCapability(

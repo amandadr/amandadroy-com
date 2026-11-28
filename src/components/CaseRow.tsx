@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { TechList } from "@/components/TechList";
-import { getProjectCode } from "@/data/projects";
+import { EXPERIENCE_LABELS, getExperience } from "@/data/experiences";
+import { FOCUS_LABELS } from "@/data/project-context";
 import type { Project } from "@/lib/types";
 
 type CaseRowProps = {
@@ -8,11 +8,22 @@ type CaseRowProps = {
 };
 
 export function CaseRow({ project }: CaseRowProps) {
-  const code = getProjectCode(project);
   const presentation =
     project.presentation ?? (project.featured ? "standard" : "compact");
   const isFlagship = presentation === "flagship";
   const displayTitle = project.headline ?? project.title;
+  const experience =
+    project.experienceId && project.experienceId !== "lab"
+      ? getExperience(project.experienceId)
+      : undefined;
+  const experienceLabel = project.experienceId
+    ? EXPERIENCE_LABELS[project.experienceId]
+    : null;
+  const strongest =
+    project.outcomes?.[0] ??
+    (project.deliveryStatus === "recommendation"
+      ? "Recommendation delivered"
+      : project.status);
 
   return (
     <article
@@ -21,11 +32,19 @@ export function CaseRow({ project }: CaseRowProps) {
     >
       <div className="mrc-case-row__body">
         <p className="mrc-case-row__tag">
-          {project.status} · {project.year}
-          <span className="mrc-case-row__id" aria-hidden="true">
-            {" "}
-            · {code}
-          </span>
+          {experience?.href && experienceLabel ? (
+            <>
+              <Link href={experience.href}>{experienceLabel}</Link>
+              {" · "}
+            </>
+          ) : experienceLabel ? (
+            <>
+              {experienceLabel}
+              {" · "}
+            </>
+          ) : null}
+          {project.year}
+          <span className="mrc-case-row__status"> · {project.status}</span>
         </p>
         <h3 className="mrc-case-row__title">
           <Link href={`/work/${project.slug}/`}>{displayTitle}</Link>
@@ -34,16 +53,21 @@ export function CaseRow({ project }: CaseRowProps) {
           <p className="mrc-case-row__product">{project.title}</p>
         ) : null}
         <p className="mrc-case-row__excerpt">{project.summary}</p>
+        {strongest ? (
+          <p className="mrc-case-row__outcome">{strongest}</p>
+        ) : null}
+        {project.focus?.length ? (
+          <ul className="mrc-case-row__focus" aria-label="Focus areas">
+            {project.focus.slice(0, 4).map((id) => (
+              <li key={id}>{FOCUS_LABELS[id]}</li>
+            ))}
+          </ul>
+        ) : null}
         {isFlagship ? (
           <p className="mrc-case-row__cta">
-            <Link href={`/work/${project.slug}/`}>Read the case study</Link>
+            <Link href={`/work/${project.slug}/`}>Read case study</Link>
           </p>
         ) : null}
-        <TechList
-          technologies={project.technologies}
-          limit={4}
-          className="mrc-case-row__tech-list"
-        />
       </div>
     </article>
   );

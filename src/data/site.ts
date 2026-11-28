@@ -11,7 +11,7 @@ export const LOCATION = "Souris, Prince Edward Island, Canada";
 export const PERSON_ID = `${SITE_URL}/#person`;
 
 /** Stable sitemap / freshness date — bump when major public content changes. */
-export const SITE_CONTENT_UPDATED = "2026-11-25";
+export const SITE_CONTENT_UPDATED = "2026-11-28";
 
 export const SOCIAL = {
   github: "https://github.com/amandadr",
@@ -28,17 +28,25 @@ export const CV_REQUEST_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
 )}`;
 
 export const NAV_LINKS = [
-  { href: "/work/", label: "Work" },
   { href: "/experience/", label: "Experience" },
+  { href: "/work/", label: "Work" },
   { href: "/lab/", label: "Lab" },
   { href: "/about/", label: "About" },
+  { href: "/about/#contact", label: "Contact" },
+] as const;
+
+export const FOOTER_INTERNAL_LINKS = [
+  { href: "/experience/", label: "Experience" },
+  { href: "/work/", label: "Work" },
+  { href: "/lab/", label: "Lab" },
+  { href: "/about/", label: "About" },
+  { href: "/about/#contact", label: "Contact" },
 ] as const;
 
 export const FOOTER_LINKS = [
   { href: SOCIAL.github, label: "GitHub", external: true },
   { href: SOCIAL.linkedin, label: "LinkedIn", external: true },
   { href: SOCIAL.mrc, label: "Manny Roy Consulting", external: true },
-  { href: SOCIAL.email, label: "Email", external: true },
 ] as const;
 
 /** Short hero lede — longer narrative lives on About. */
@@ -57,7 +65,7 @@ export const SITE_METRICS: SiteMetric[] = [
   {
     value: "50+",
     label: "Technical SEO audits delivered",
-    href: "/work/macmillan-search-practice/",
+    href: "/experience/macmillan-search/",
   },
   {
     value: "226%",
@@ -67,7 +75,7 @@ export const SITE_METRICS: SiteMetric[] = [
   {
     value: "10k+",
     label: "URLs across supported multi-site portfolios",
-    href: "/work/macmillan-search-practice/",
+    href: "/experience/macmillan-search/",
   },
   {
     value: "~3×",

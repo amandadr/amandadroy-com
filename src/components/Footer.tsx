@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { FOOTER_LINKS, NAV_LINKS, SITE_NAME, SOCIAL } from "@/data/site";
+import {
+  CV_REQUEST_MAILTO,
+  EMAIL,
+  FOOTER_INTERNAL_LINKS,
+  FOOTER_LINKS,
+  SITE_NAME,
+  SOCIAL,
+} from "@/data/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -13,8 +20,14 @@ export function Footer() {
             Souris, PEI.
           </p>
           <p className="mrc-foot-consult">
-            Consulting inquiries →{" "}
-            <a href={SOCIAL.mrc}>mannyroy.com</a>
+            For consulting inquiries, visit{" "}
+            <a href={SOCIAL.mrc}>mannyroy.com</a>.
+          </p>
+          <p className="mrc-foot-consult">
+            Email:{" "}
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            {" · "}
+            <a href={CV_REQUEST_MAILTO}>Request a tailored CV</a>
           </p>
         </div>
         <div className="mrc-foot-navs mrc-foot-navs--portfolio">
@@ -23,7 +36,7 @@ export function Footer() {
               Explore
             </h2>
             <ul className="mrc-foot-list">
-              {NAV_LINKS.map((link) => (
+              {FOOTER_INTERNAL_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} prefetch={false}>
                     {link.label}
@@ -41,7 +54,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    {...(link.external && !link.href.startsWith("mailto:")
+                    {...(link.external
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
                   >

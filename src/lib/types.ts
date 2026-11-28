@@ -60,6 +60,74 @@ export type DeliveryStatus =
 
 export type ProjectVisibility = "public" | "anonymized";
 
+/** Work-index focus filters (spec §4.8). */
+export type FocusId =
+  | "search-growth"
+  | "technical-seo-qa"
+  | "web-cms"
+  | "data-automation"
+  | "applied-ai-education";
+
+export type ProjectKind =
+  | "engagement"
+  | "artifact"
+  | "practice"
+  | "research"
+  | "experiment";
+
+export type ExperienceId =
+  | "macmillan-search"
+  | "manny-roy-consulting"
+  | "organized-chaos-arts"
+  | "applied-ai-education"
+  | "data-annotation-tech"
+  | "lab"
+  | "independent";
+
+export type ExperienceKind =
+  | "employment"
+  | "consulting"
+  | "organization"
+  | "education"
+  | "independent";
+
+export type ExperienceGroup = {
+  title: string;
+  projectSlugs: string[];
+};
+
+export type ExperienceRecord = {
+  id: ExperienceId;
+  title: string;
+  role: string;
+  period: string;
+  href: string;
+  kind: ExperienceKind;
+  summary: string;
+  narrative?: string;
+  /** Larger cards on Experience directory / Home */
+  featured?: boolean;
+  ctaLabel: string;
+  progression?: { title: string; period?: string; description: string }[];
+  groups: ExperienceGroup[];
+  featuredMetricIds?: string[];
+  relatedExperienceIds?: ExperienceId[];
+};
+
+export type EvidenceType = "measured" | "observed" | "estimated" | "delivered";
+
+export type PublicMetric = {
+  id: string;
+  projectSlug: string;
+  value: string;
+  label: string;
+  scope: string;
+  period?: string;
+  evidenceType: EvidenceType;
+  limitation?: string;
+  href?: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -77,6 +145,12 @@ export type Project = {
   status: string;
   technologies: string[];
   capabilities: CapabilityId[];
+  /** Primary professional context (spec §7). */
+  experienceId?: ExperienceId;
+  /** Parent engagement when this record is an artifact. */
+  parentEngagementSlug?: string;
+  kind?: ProjectKind;
+  focus?: FocusId[];
   /** Immutable journal ID, e.g. WORK / 004 */
   code?: string;
   featured?: boolean;
