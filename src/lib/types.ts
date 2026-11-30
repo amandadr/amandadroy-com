@@ -13,16 +13,21 @@ export type CapabilityId =
   | "data-automation"
   | "applied-ai-geo";
 
-/** Multi-paragraph bodies use blank-line breaks (`\n\n`). */
+/**
+ * Multi-paragraph bodies use blank-line breaks (`\n\n`).
+ * `**text**` renders as <strong>.
+ */
 export type CaseStudySections = {
   problem: string;
-  constraints: string;
+  constraints?: string;
   responsibility: string;
-  alternatives: string;
-  choice: string;
+  alternatives?: string;
+  choice?: string;
   implementation: string;
   outcome: string;
 };
+
+export type CaseStudyKey = keyof CaseStudySections;
 
 export type ProjectSection = {
   heading: string;
@@ -169,6 +174,10 @@ export type Project = {
   mrcUrl?: string;
   eyebrow?: string;
   caseStudy?: CaseStudySections;
+  /** Per-project heading overrides for case-study sections. */
+  caseStudyLabels?: Partial<Record<CaseStudyKey, string>>;
+  /** PUBLIC_METRICS ids shown as stat tiles under the lede. */
+  highlightMetricIds?: string[];
   /** Extra narrative blocks after the core case-study template */
   sections?: ProjectSection[];
   /** Structured figures, tables and annotated steps */

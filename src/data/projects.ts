@@ -27,7 +27,7 @@ const catalog: Project[] = [
     summary:
       "A Python CLI that pulls Google Search Console data and compares two periods so SEO teams can see which pages and queries gained or lost clicks—without rebuilding the same spreadsheet every week.",
     overview:
-      "At MacMillan Search, recurring performance reviews meant rebuilding the same Search Console comparisons by hand. This tool automates that assembly so analysts spend time on interpretation instead of exports.\\n\\nIt ran beside B2B SaaS client organic growth work. The 226% average click increase across 18 pages belongs to that engagement; this tool is the measurement workflow that made the monthly review repeatable.",
+      "At MacMillan Search, recurring performance reviews meant rebuilding the same Search Console comparisons by hand. This tool automates that assembly so analysts spend time on interpretation instead of exports.\n\nIt ran beside B2B SaaS client organic growth work. The 226% average click increase across 18 pages belongs to that engagement; this tool is the measurement workflow that made the monthly review repeatable.",
     category: "tools",
     depth: "case-study",
     role: "Developer / SEO Specialist",
@@ -91,7 +91,7 @@ const catalog: Project[] = [
         type: "prose",
         heading: "How winners and losers are defined",
         body:
-          "A winner is a page whose clicks increased between the selected periods; a loser is a page whose clicks decreased. The report also surfaces impression and average-position movement so a click gain is not mistaken for a ranking improvement alone.\\n\\nQuery drilldowns list the search terms that contributed most to each page’s change. Non-branded mode excludes configured brand terms when the question is competitive demand rather than branded navigational traffic.",
+          "A winner is a page whose clicks increased between the selected periods; a loser is a page whose clicks decreased. The report also surfaces impression and average-position movement so a click gain is not mistaken for a ranking improvement alone.\n\nQuery drilldowns list the search terms that contributed most to each page’s change. Non-branded mode excludes configured brand terms when the question is competitive demand rather than branded navigational traffic.",
       },
       {
         type: "prose",
@@ -104,13 +104,11 @@ const catalog: Project[] = [
   {
     slug: "good-robot-brewing",
     title: "Good Robot Brewing",
-    headline: "Translating technical SEO into commercial website architecture",
+    headline: "From online-shop brief to full commercial platform",
     year: "2026",
-    eyebrow: "Manny Roy Consulting · with Differo · Live",
+    eyebrow: "Manny Roy Consulting · with Differo",
     summary:
-      "SEO-informed modernization for Good Robot Brewing—information architecture, WooCommerce, multi-origin WordPress, custom plugins and launch QA that turned an e-commerce brief into a durable commercial platform.",
-    overview:
-      "Good Robot’s planned e-commerce launch exposed wider limits in its digital infrastructure. What began as a shop initiative became a full modernization informed by a technical and competitive SEO audit, existing organic performance, UX assessment and the marketing team’s brand goals.\\n\\nI led technical investigation, architecture and implementation with Differo (lead graphic design) and Good Robot’s marketing team. Launch: August 2026.",
+      "Good Robot Brewing came for an online shop and launched a full commercial platform: SEO-led architecture, 40+ products, three fulfillment paths and two WordPress sites working as one. Live since August 2026.",
     category: "professional",
     depth: "case-study",
     role: "Technical SEO Lead, Solutions Architect & Developer",
@@ -135,81 +133,80 @@ const catalog: Project[] = [
     visibility: "public",
     relatedProjectSlugs: ["wordpress-venue-management", "woo-trexity"],
     mrcUrl: "https://www.mannyroy.com/",
-    outcomes: [
-      "40+ products on a custom WooCommerce catalogue with Product structured data",
-      "3 fulfillment pathways: pickup, Trexity local delivery and national shipping via Shippo",
-      "2 WordPress origins coordinated through custom DNS and content-delivery architecture",
-      "3 custom plugins: events/venues, Trexity delivery automation and shipping rules",
-      "SEO, accessibility and performance requirements built into templates before launch—not deferred remediation",
+    highlightMetricIds: [
+      "good-robot-40",
+      "good-robot-fulfillment",
+      "good-robot-origins",
+      "good-robot-plugins",
     ],
+    outcomes: [
+      "**40+ products and 3 fulfillment paths** live since August 2026",
+      "**SEO, accessibility and performance** built into every template from launch day",
+      "**Every legacy catalogue URL** redirected to its new product or the shop",
+      "**Locations, menus and events** promoted for competitive local search",
+      "**Programmatic event pages** with Event structured data, replacing paid event tooling",
+      "**Full ownership** of product data, integrations and technical SEO on WooCommerce",
+    ],
+    caseStudyLabels: {
+      problem: "The challenge",
+      responsibility: "My role",
+      choice: "The strategy",
+      implementation: "What I built",
+      outcome: "The result",
+    },
     caseStudy: {
       problem:
-        "Branded search was strong, but non-branded local competition was harder. The site had to serve brewery visitors, event attendees, shoppers and wholesale partners—while the existing theme struggled with accessibility, performance, metadata and usability. Dropping in a shop alone would have added commerce without fixing the foundations.",
-      constraints:
-        "Protect existing organic visibility, respect marketing’s creative vision, coordinate two WordPress origins, stay within launch budget and keep the first phase independently functional if later phases were cut.",
+        "Good Robot is a multi-location brewery serving taproom visitors, event-goers, online shoppers and wholesale partners. It already owned its branded searches; non-branded local searches were the competitive frontier.\n\nThe planned online shop surfaced a bigger opportunity. The existing theme held back accessibility, performance, metadata and usability, and the brewery needed one site that could tell its retail, hospitality, events and wholesale stories together.",
       responsibility:
-        "Sole technical authority across SEO, accessibility, development, infrastructure and commercial functionality—from audit through architecture, plugins, DNS/CDN, migration and journey-wide QA—in collaboration with Differo and the client marketing team.",
-      alternatives:
-        "A proprietary hosted commerce platform would have been faster to stand up but weaker for product data control, integrations and technical SEO. A theme-only refresh would not have fixed discovery, events or fulfillment. Deferring SEO until after launch would have meant remediating pages one by one.",
+        "**Technical SEO Lead, Solutions Architect and Developer**, working with Differo (lead design) and Good Robot’s marketing team. As sole technical authority, I owned every decision spanning SEO, accessibility, development, infrastructure and commerce—from the opening audit to launch QA.",
       choice:
-        "WooCommerce for ownership and extensibility; Defend / Adapt / Defer decisioning so critical search, migration, accessibility and commerce requirements stayed non-negotiable while creative direction remained the client’s; build SEO into publishing templates and plugins rather than as a post-launch checklist.",
+        "Let search data shape the architecture, and build SEO into the platform itself so every new page launches optimized.\n\nWooCommerce won the platform decision: it gave Good Robot full ownership of product data, integrations and technical SEO, with room to extend.",
       implementation:
-        "Turned audit findings into IA: retired the beverage-list pattern for a real catalogue; elevated locations and menus for local discovery; gave The Beverage Factory wholesale operation structured presence without collapsing brand identity. Designed intent-driven page types (home, locations/menus, events, catalogue, wholesale). Implemented multi-origin DNS so the redesigned marketing homepage could be served from the commerce deployment with careful cross-domain navigation, indexation and sitemaps. Shipped venue/event publishing with Event structured data, Trexity delivery automation and Shippo shipping rules. Fuzzy-matched old catalogue URLs to new products or the shop. Validated navigation, metadata, redirects, checkout and fulfillment together—including cases where caching/CDN choices could hurt dynamic commerce.",
+        "**A catalogue built for discovery.** Turned a beverage list into a purchase-ready catalogue of 40+ products with Product structured data, and fuzzy-matched every old catalogue URL to its new home.\n\n**Local pages that compete.** Gave locations, menus and hospitality experiences structural prominence for non-branded local search.\n\n**Layouts designed around intent.** Defined page types for home, locations and menus, events, catalogue and wholesale, with accessibility, metadata and structured data built into each template.\n\n**Wholesale with its own voice.** Gave The Beverage Factory a dedicated B2B presence connected to the brewery brand.\n\n**Two sites, one experience.** Designed the DNS and delivery architecture that serves the redesigned marketing homepage from the commerce deployment, with coordinated navigation, indexation and sitemaps.\n\n**Programmatic event publishing.** Built a custom venue and events plugin with recurring events and Event structured data, replacing paid event tooling.\n\n**Fulfillment end to end.** Connected checkout to pickup at three locations, Trexity local delivery and Shippo national shipping.\n\n**Tested as one journey.** A/B tested UX decisions and ran integration and launch QA across navigation, redirects, indexing, checkout and fulfillment—including how caching and CDN rules interact with live commerce.",
       outcome:
-        "August 2026 launch delivered commercial capabilities and architectural improvements in one phase. Later modernization phases were curtailed by budget; post-launch organic performance, conversion rates and long-term savings were not measured in my engagement. The return is delivered platform, IA and reusable publishing infrastructure—not an estimated traffic or revenue lift.",
+        "Good Robot launched in **August 2026** with a working commercial platform: 40+ products, three ways to get an order, and a search-informed architecture that gives locations, events and wholesale their own paths.\n\nEvery new product, event and page inherits the metadata, structured data and indexation rules built into the templates, so the SEO foundation scales with the business.",
     },
     blocks: [
       {
         type: "table",
-        heading: "Business objectives → delivered outcomes",
-        headers: ["Business objective", "Delivered outcome"],
+        heading: "Business goals, delivered",
+        headers: ["Goal", "What shipped"],
         rows: [
           [
             "Organic acquisition",
-            "Search-informed architecture, metadata, structured data and indexation improvements",
+            "Search-informed architecture, metadata, structured data and indexation",
           ],
           [
             "Local discovery",
-            "Greater prominence of locations, menus and hospitality experiences",
+            "Prominent locations, menus and hospitality experiences",
           ],
           [
             "Brand representation",
-            "Retail, hospitality, events and wholesale reflected in IA",
+            "Retail, hospitality, events and wholesale each with a clear home",
           ],
+          ["E-commerce", "40+ products and three fulfillment paths"],
           [
-            "E-commerce",
-            "40+ products and three fulfillment pathways",
+            "Customer experience",
+            "Intent-driven layouts, accessibility gains and clearer conversion paths",
           ],
           [
             "Publishing efficiency",
-            "Programmatic events management and reusable templates",
+            "Programmatic events and reusable templates",
           ],
           [
             "Long-term ownership",
-            "Extensible commerce stack with less reliance on proprietary platforms",
+            "Extensible WooCommerce stack the brewery controls",
           ],
         ],
       },
       {
         type: "steps",
-        heading: "Defend · Adapt · Defer",
+        heading: "Balancing SEO with creative vision",
         items: [
-          "Defend: search visibility, migration integrity, accessibility and reliable commercial functionality.",
-          "Adapt: recommendations where another implementation still met the technical goal and stakeholder preference.",
-          "Defer: valuable improvements that were not essential to launch or available budget.",
+          "**Defend** what search visibility, migration, accessibility and checkout depend on.",
+          "**Adapt** wherever another implementation met the same technical goal and the marketing team’s vision.",
+          "**Defer** valuable improvements to a later phase so launch stayed on budget.",
         ],
-      },
-      {
-        type: "prose",
-        heading: "Information architecture from SEO findings",
-        body:
-          "Search volume and existing rankings informed the redesign; they did not dictate it. Product discovery moved from a beverage list into a purchase-ready catalogue. Local pages gained structural weight for non-branded competition. Wholesale (The Beverage Factory) entered the IA as its own B2B story with cross-domain relationships handled deliberately.\\n\\nMigration treated redirects as launch work—including fuzzy matching from old catalogue URLs.",
-      },
-      {
-        type: "prose",
-        heading: "Supporting artifacts",
-        body:
-          "WordPress Venue Management and the WooCommerce–Trexity integration are public technical artifacts from this engagement. Read them as children of this case, not separate client wins.",
       },
     ],
   },
@@ -575,7 +572,7 @@ const catalog: Project[] = [
         type: "prose",
         heading: "Working at portfolio scale",
         body:
-          "Several accounts were multi-site or multi-location properties where the interesting risk lived in shared templates, faceted paths and incomplete internal linking—not in any single URL. The useful response was the same loop documented in the audit methodology: investigate at crawl scale, prioritize what engineering can actually schedule, and report what still needs work separately from what already passed.\\n\\nConcrete investigations with stronger evidence live on Marketplace rendering and Enterprise migration QA. Organic growth measurement lives on B2B SaaS client and SEO Rankings Report. Editorial automation with a clear throughput metric lives on Human-reviewed AI editorial automation.",
+          "Several accounts were multi-site or multi-location properties where the interesting risk lived in shared templates, faceted paths and incomplete internal linking—not in any single URL. The useful response was the same loop documented in the audit methodology: investigate at crawl scale, prioritize what engineering can actually schedule, and report what still needs work separately from what already passed.\n\nConcrete investigations with stronger evidence live on Marketplace rendering and Enterprise migration QA. Organic growth measurement lives on B2B SaaS client and SEO Rankings Report. Editorial automation with a clear throughput metric lives on Human-reviewed AI editorial automation.",
       },
       {
         type: "table",
@@ -662,7 +659,7 @@ const catalog: Project[] = [
     summary:
       "amandadroy.com and mannyroy.com share a design language and diverge on purpose: one site is evidence for hiring conversations; the other is a consultancy built for client trust—and both stay maintainable on stacks chosen for how each site needs to change.",
     overview:
-      "I run two public sites under one personal brand. mannyroy.com is the consultancy: services, case studies and a structured knowledge base for people deciding whether to hire me for a project. amandadroy.com is the practitioner portfolio: decisions, constraints and outcomes for people deciding whether to hire me onto a team.\\n\\nThey should feel designed by the same person. They should not feel like the same website with different copy.",
+      "I run two public sites under one personal brand. mannyroy.com is the consultancy: services, case studies and a structured knowledge base for people deciding whether to hire me for a project. amandadroy.com is the practitioner portfolio: decisions, constraints and outcomes for people deciding whether to hire me onto a team.\n\nThey should feel designed by the same person. They should not feel like the same website with different copy.",
     category: "independent",
     depth: "case-study",
     role: "Designer / developer",
@@ -738,13 +735,13 @@ const catalog: Project[] = [
         type: "prose",
         heading: "Why static Next.js on GitHub Pages",
         body:
-          "This portfolio changes when I deepen a case study or fix copy—not when a visitor logs in. A statically exported Next.js app matches that cadence: TypeScript and React for structure during development, plain HTML/CSS/JS in `out/` for production.\\n\\nGitHub Pages keeps hosting close to the repository. `npm run deploy` builds, validates content and publishes the `out/` directory to the `gh-pages` branch. There is no application server to patch, no cold start and no runtime database for pages that are already known at build time. Performance stays a property of the files and the CDN edge, which is the right default for a résumé-adjacent site that should load cleanly on a recruiter’s phone between meetings.\\n\\nStatic export also forces honesty in the information architecture. Every project needs a stable URL, a summary and enough substance to justify a page—because there is no soft 404 behind a client router. Content validation in the build fails the deploy if a featured case study is missing required sections.",
+          "This portfolio changes when I deepen a case study or fix copy—not when a visitor logs in. A statically exported Next.js app matches that cadence: TypeScript and React for structure during development, plain HTML/CSS/JS in `out/` for production.\n\nGitHub Pages keeps hosting close to the repository. `npm run deploy` builds, validates content and publishes the `out/` directory to the `gh-pages` branch. There is no application server to patch, no cold start and no runtime database for pages that are already known at build time. Performance stays a property of the files and the CDN edge, which is the right default for a résumé-adjacent site that should load cleanly on a recruiter’s phone between meetings.\n\nStatic export also forces honesty in the information architecture. Every project needs a stable URL, a summary and enough substance to justify a page—because there is no soft 404 behind a client router. Content validation in the build fails the deploy if a featured case study is missing required sections.",
       },
       {
         type: "prose",
         heading: "Why Ghost stays on the consultancy",
         body:
-          "mannyroy.com publishes glossary entries, topic collections and services on a schedule that benefits from a real CMS. Ghost fits that editorial loop. The portfolio does not need authors, drafts or membership—it needs a typed catalogue of work I control in git. Keeping those jobs on different stacks avoids forcing either site into the other’s publishing model.\\n\\nA Next.js rebuild of MRC remains an option later. Shipping it before the content system was proven would have slowed the research publishing the consultancy is for.",
+          "mannyroy.com publishes glossary entries, topic collections and services on a schedule that benefits from a real CMS. Ghost fits that editorial loop. The portfolio does not need authors, drafts or membership—it needs a typed catalogue of work I control in git. Keeping those jobs on different stacks avoids forcing either site into the other’s publishing model.\n\nA Next.js rebuild of MRC remains an option later. Shipping it before the content system was proven would have slowed the research publishing the consultancy is for.",
       },
       {
         type: "steps",

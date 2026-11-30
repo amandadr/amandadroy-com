@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HighlightText } from "@/components/HighlightText";
 import { EXPERIENCE_LABELS, getExperience } from "@/data/experiences";
 import { FOCUS_LABELS } from "@/data/project-context";
 import type { Project } from "@/lib/types";
@@ -54,7 +55,9 @@ export function CaseRow({ project }: CaseRowProps) {
         ) : null}
         <p className="mrc-case-row__excerpt">{project.summary}</p>
         {strongest ? (
-          <p className="mrc-case-row__outcome">{strongest}</p>
+          <p className="mrc-case-row__outcome">
+            <HighlightText text={strongest} />
+          </p>
         ) : null}
         {project.focus?.length ? (
           <ul className="mrc-case-row__focus" aria-label="Focus areas">

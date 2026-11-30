@@ -1,3 +1,4 @@
+import { HighlightText } from "@/components/HighlightText";
 import { Prose } from "@/components/Prose";
 import type { ContentBlock } from "@/lib/types";
 
@@ -26,7 +27,9 @@ export function ContentBlocks({ blocks }: ContentBlocksProps) {
               {block.heading ? <h2>{block.heading}</h2> : null}
               <ol className="mrc-step-list">
                 {block.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>
+                    <HighlightText text={item} />
+                  </li>
                 ))}
               </ol>
             </section>

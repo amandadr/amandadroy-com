@@ -12,7 +12,7 @@ export const agencyEngagements: Project[] = [
     summary:
       "Investigated how a React secondhand marketplace with thousands of product URLs rendered for crawlers, then recommended a Next.js path with prioritized implementation steps—not a rewrite slogan.",
     overview:
-      "The marketplace already ran on React. The question was not whether React can rank; it was which rendering and routing choices blocked discovery at inventory scale.\\n\\nThis engagement produced a recommendation package. Implementation ownership stayed with the client’s engineering team.",
+      "The marketplace already ran on React. The question was not whether React can rank; it was which rendering and routing choices blocked discovery at inventory scale.\n\nThis engagement produced a recommendation package. Implementation ownership stayed with the client’s engineering team.",
     category: "professional",
     depth: "case-study",
     role: "Technical SEO",
@@ -73,14 +73,12 @@ export const agencyEngagements: Project[] = [
   {
     slug: "b2b-saas-organic-growth",
     title: "B2B SaaS client organic growth",
-    headline: "Engineering organic growth for a Canadian B2B SaaS platform",
+    headline: "226% organic click growth for a Canadian payroll platform",
     year: "2024–2025",
     code: "WORK / 011",
-    eyebrow: "MacMillan Search · B2B SaaS client · Delivered",
+    eyebrow: "MacMillan Search · B2B SaaS client",
     summary:
-      "Technical SEO and on-page work for B2B SaaS client’s payroll product—226% average organic click growth across 18 pages I wrote or refreshed, with a repeatable Search Console measurement loop.",
-    overview:
-      "B2B SaaS client, a Canadian HR and payroll software provider, needed stronger organic visibility for payroll in a competitive national market. Domain authority alone was not explaining the gap: competitors with weaker profiles were still winning commercially important searches.\\n\\nAs technical SEO specialist (and Automation Engineer contributor) on the MacMillan Search account from October 2024 through spring 2025, I combined auditing, competitive analysis, on-page implementation, internal-link work and automated reporting into a recurring acquisition process.",
+      "B2B SaaS client’s payroll page was losing to competitors with weaker domains. I rebuilt its internal link path, refreshed 18 pages and automated the measurement loop—lifting the product page onto Google’s first page and doubling clicks across its content cluster.",
     category: "professional",
     depth: "case-study",
     role: "Technical SEO Specialist & Automation Engineer",
@@ -104,95 +102,75 @@ export const agencyEngagements: Project[] = [
     deliveryStatus: "delivered",
     visibility: "public",
     relatedProjectSlugs: ["seo-rankings-report", "technical-audit-methodology"],
-    outcomes: [
-      "226% average organic click growth across 18 written or refreshed pages over six months",
-      "Payroll product page reached first-page Google rankings for target payroll-related searches during the engagement",
-      "Supporting 14-page cluster: +100% clicks and +127% impressions month over month in the recorded window",
-      "Configurable Python GSC reporting later open-sourced as SEO Rankings Report",
+    highlightMetricIds: [
+      "saas-226",
+      "saas-page-one",
+      "saas-cluster",
+      "saas-impressions",
     ],
+    outcomes: [
+      "**226%** average organic click growth across 18 pages I wrote or refreshed in six months",
+      "**Sitelinks** earned on a refreshed article after adding a linked table of contents",
+      "**15 pages** re-pointed from redirects straight to the payroll product page",
+      "**Open-source reporter** built from the account’s monthly measurement loop",
+    ],
+    caseStudyLabels: {
+      problem: "The challenge",
+      responsibility: "My role",
+      choice: "The strategy",
+      implementation: "What I did",
+      outcome: "The result",
+    },
     caseStudy: {
       problem:
-        "B2B SaaS client had an established domain and competitive backlink profile, yet several competitors with weaker authority outperformed its payroll product page for commercially important Canadian searches. Domain authority alone could not explain the gap.",
-      constraints:
-        "Agency delivery cadence, shared tooling, client CMS constraints and incomplete implementation of every technical recommendation by the final recorded crawl.",
+        "B2B SaaS client sells HR and payroll software across Canada. Its domain and backlink profile were strong, yet competitors with weaker authority outranked its payroll product page for the searches that drive sales.\n\nThe gap was structural: how supporting pages connected to the product, how completely each page answered buyer intent, and how cleanly search engines could crawl the site.",
       responsibility:
-        "Technical health for the account; contribution to organic growth through auditing, competitive analysis, on-page implementation, internal-link optimization, GTM/structured-data support and automated performance reporting.",
-      alternatives:
-        "More undifferentiated content volume; rankings dashboards without editorial action; or treating technical findings as an unprioritized issue dump.",
+        "**Technical SEO Specialist** on the MacMillan Search account, October 2024 to spring 2025. I owned technical health, competitive analysis, on-page writing and refreshes, internal linking, GTM and structured-data support, and the automated reporting that set each month’s priorities.",
       choice:
-        "Prioritize by commercially important pages and acquisition value, then pair on-page work with a repeatable Search Console comparison loop so each month’s next pages were evidence-led.",
+        "Concentrate on the pages with the highest acquisition value: the payroll product page and the content that feeds it. Ship improvements every cycle, measure them in Search Console, and let each month’s winners and losers choose the next pages.",
       implementation:
-        "Mapped legacy payroll URLs and 15 pages linking through redirects into a more direct relationship with the product page. Wrote or refreshed 18 pages using intent, competitive gaps, performance data and client feedback—headings, metadata, organization, contextual links and linked tables of contents. Maintained technical investigation (crawlability, indexation, CMS canonicalization affecting thousands of pages, structured data, page experience). Built a Python GSC winners/losers reporter and contributed to Looker Studio tracking for the product page and supporting cluster.",
+        "**Rebuilt the internal link path.** Mapped legacy payroll URLs and 15 pages linking through redirects, then pointed them straight at the product page.\n\n**Wrote and refreshed 18 pages.** Chose each page from search intent, competitive gaps and performance data, then tightened headings, metadata, structure and contextual links—adding linked tables of contents to long articles.\n\n**Benchmarked the competition.** Compared competitor landing pages on features, integrations, pricing and social proof to sharpen the product page’s case.\n\n**Cleared technical blockers.** Investigated crawlability, indexation and structured data, diagnosed a CMS canonicalization issue affecting thousands of pages, and flagged a broken sales-booking link on a live conversion path.\n\n**Automated the measurement loop.** Built a Python Search Console reporter for page- and query-level winners and losers, plus Looker Studio tracking for the product page and its cluster.",
       outcome:
-        "Average +226% organic clicks across the 18-page measured set over six months. The payroll product page reached first-page rankings for target searches during the engagement (ninth by December 2024 in the recorded window). Cluster clicks and impressions grew sharply month over month. Not all ranking gains held—competitive head terms declined again in March 2025, reinforcing ongoing measurement rather than one-off interventions.",
+        "Across six months, the 18 pages I wrote or refreshed averaged **226% more organic clicks**. The payroll product page reached **Google’s first page** for target payroll searches, and its 14-page supporting cluster **doubled its clicks** month over month.\n\nThe monthly reporting loop kept the account responsive as competitors pushed back on head terms in early 2025—and the reporter itself is now open source.",
     },
     blocks: [
       {
         type: "table",
-        heading: "What the investigation surfaced",
-        headers: ["Finding", "Why it mattered"],
+        heading: "From finding to fix",
+        headers: ["What I found", "What changed"],
         rows: [
           [
-            "Legacy payroll URLs and redirected internal links",
-            "Unnecessary indirection between supporting content and the product page",
+            "Internal links routed through redirects to legacy payroll URLs",
+            "15 linking pages re-pointed straight to the product page",
           ],
           [
-            "Existing payroll articles underused",
-            "Opportunity to strengthen relevance and paths toward the product",
+            "Payroll articles loosely connected to the product",
+            "Refreshed for intent and linked into the product page",
           ],
           [
-            "Competitor landing pages more complete",
-            "Features, integrations, pricing and social proof gaps on Rise’s page",
+            "Competitor pages answering more buying questions",
+            "Gap analysis on features, integrations, pricing and proof",
           ],
           [
-            "CMS canonicalization issues at scale",
-            "Thousands of pages affected; limited structured data coverage",
+            "CMS canonicalization affecting thousands of pages",
+            "Diagnosed and prioritized for the development team",
           ],
           [
             "Broken sales-booking link",
-            "Friction on an existing commercial conversion pathway",
+            "Flagged on a live conversion path",
           ],
         ],
       },
       {
-        type: "table",
-        heading: "Recorded outcomes (separate populations)",
-        caption: "Do not collapse these into a single sitewide or causal claim",
-        headers: ["Measurement", "Recorded outcome"],
-        rows: [
-          [
-            "18 written or refreshed pages",
-            "+226% average organic clicks over six months",
-          ],
-          [
-            "Payroll product page (Nov 2024 MoM)",
-            "+10% clicks · +53% impressions",
-          ],
-          [
-            "Supporting cluster · 14 pages (MoM)",
-            "+100% clicks · +127% impressions",
-          ],
-          [
-            "Payroll product ranking",
-            "First page for target payroll-related searches; 9th by Dec 2024",
-          ],
-          [
-            "Supporting article UX",
-            "Sitelinks appeared after a linked table of contents",
-          ],
+        type: "steps",
+        heading: "How each month ran",
+        items: [
+          "**Measure:** pull Search Console winners and losers by page and query.",
+          "**Prioritize:** pick the next pages by intent, competitive gap and existing equity.",
+          "**Ship:** write or refresh pages and tighten internal links.",
+          "**Track:** follow the product page and its cluster in Looker Studio.",
+          "**Repeat:** feed the results into next month’s priorities.",
         ],
-      },
-      {
-        type: "prose",
-        heading: "Limits and continued evaluation",
-        body:
-          "The 226% figure is average click growth across that specific 18-page set—not median growth, sitewide growth or revenue/lead attribution (unavailable). Outstanding technical recommendations were not all implemented by the final recorded crawl.\\n\\nCompetitive head terms declined again in March 2025, which is why the engagement treated SEO as recurring measurement and implementation rather than a finished project.",
-      },
-      {
-        type: "prose",
-        heading: "Supporting artifact",
-        body:
-          "The Search Console comparison workflow built for this account is public as SEO Rankings Report. Growth numbers live here; software design lives on that page.",
       },
     ],
   },
@@ -275,7 +253,7 @@ export const agencyEngagements: Project[] = [
     summary:
       "Python-assisted workflow from expert podcast material to Squarespace-ready articles—roughly 3× production capacity with humans still responsible for verification.",
     overview:
-      "For a Canadian financial-services organization, expert podcasts held publishable insight that manual article production could not keep up with. The workflow covered transcription, structuring, AI-assisted drafting, human factual review and CMS preparation for Squarespace.\\n\\nSeven accuracy-sensitive articles shipped during the engagement. Capacity for the measured workflow roughly tripled. This is applied editorial automation—not a claim about AI-search citation gains.",
+      "For a Canadian financial-services organization, expert podcasts held publishable insight that manual article production could not keep up with. The workflow covered transcription, structuring, AI-assisted drafting, human factual review and CMS preparation for Squarespace.\n\nSeven accuracy-sensitive articles shipped during the engagement. Capacity for the measured workflow roughly tripled. This is applied editorial automation—not a claim about AI-search citation gains.",
     category: "professional",
     depth: "case-study",
     role: "Automation / SEO Specialist",

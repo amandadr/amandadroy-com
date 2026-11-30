@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentBlocks } from "@/components/ContentBlocks";
+import { EvidenceStrip } from "@/components/EvidenceStrip";
+import { HighlightText } from "@/components/HighlightText";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectBreadcrumbs } from "@/components/ProjectBreadcrumbs";
 import { Prose } from "@/components/Prose";
 import { TechList } from "@/components/TechList";
 import { getExperience } from "@/data/experiences";
+import { getMetrics } from "@/data/metrics";
 import {
   categoryLabels,
   getProject,
@@ -18,6 +21,7 @@ import {
   resolveRedirectHref,
 } from "@/data/redirects";
 import { ANONYMIZED_DISCLOSURE, PERSON_ID, SITE_NAME, SITE_URL } from "@/data/site";
+import type { CaseStudyKey } from "@/lib/types";
 
 type PageProps = {
   params: { slug: string };
@@ -59,7 +63,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-const CASE_LABELS = {
+const CASE_LABELS: Record<CaseStudyKey, string> = {
   problem: "The problem",
   constraints: "Constraints",
   responsibility: "What I owned",
@@ -67,14 +71,9 @@ const CASE_LABELS = {
   choice: "Why this approach",
   implementation: "Implementation & validation",
   outcome: "Outcome",
-} as const;
+};
 
-const REQUIRED_CASE_KEYS: (keyof typeof CASE_LABELS)[] = [
-  "problem",
-  "responsibility",
-  "implementation",
-  "outcome",
-];
+const CASE_KEYS = Object.keys(CASE_LABELS) as CaseStudyKey[];
 
 export default function ProjectPage({ params }: PageProps) {
   const redirectTo = getRedirectTarget(params.slug);
@@ -132,14 +131,13 @@ export default function ProjectPage({ params }: PageProps) {
     keywords: project.technologies.join(", "),
   };
 
-  const caseKeys = project.caseStudy
-    ? (Object.keys(CASE_LABELS) as (keyof typeof CASE_LABELS)[]).filter((key) => {
-        const value = project.caseStudy?.[key]?.trim();
-        if (!value) return false;
-        if (REQUIRED_CASE_KEYS.includes(key)) return true;
-        return Boolean(value);
-      })
-    : [];
+  const caseKeys = CASE_KEYS.filter((key) => project.caseStudy?.[key]?.trim());
+  const caseLabel = (key: CaseStudyKey) =>
+    project.caseStudyLabels?.[key] ?? CASE_LABELS[key];
+
+  const highlightMetrics = getMetrics(project.highlightMetricIds ?? []).map(
+    (metric) => ({ ...metric, href: undefined }),
+  );
 
   const engagementLabel =
     project.eyebrow ??
@@ -160,6 +158,12 @@ export default function ProjectPage({ params }: PageProps) {
             <p className="mrc-project-product">{project.title}</p>
           ) : null}
           <p className="mrc-lede">{project.summary}</p>
+
+          {highlightMetrics.length ? (
+            <div className="mrc-case-highlights">
+              <EvidenceStrip metrics={highlightMetrics} />
+            </div>
+          ) : null}
 
           {project.visibility === "anonymized" ? (
             <p className="mrc-disclosure">{ANONYMIZED_DISCLOSURE}</p>
@@ -220,7 +224,9 @@ export default function ProjectPage({ params }: PageProps) {
               <h2>Results</h2>
               <ul className="mrc-outcome-list">
                 {project.outcomes.map((outcome) => (
-                  <li key={outcome}>{outcome}</li>
+                  <li key={outcome}>
+                    <HighlightText text={outcome} />
+                  </li>
                 ))}
               </ul>
             </section>
@@ -230,7 +236,7 @@ export default function ProjectPage({ params }: PageProps) {
             <div className="mrc-stack mrc-stack--l" style={{ marginTop: "2rem" }}>
               {caseKeys.map((key) => (
                 <section key={key} className="mrc-case-section">
-                  <h2>{CASE_LABELS[key]}</h2>
+                  <h2>{caseLabel(key)}</h2>
                   <Prose text={project.caseStudy?.[key] ?? ""} />
                 </section>
               ))}
