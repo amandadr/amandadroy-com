@@ -41,8 +41,6 @@ lighthouse-*.json
 
 # local tooling / private source materials (not for public repo)
 .venv-pdf/
-docs/Resume*.pdf
-docs/*resume*.pdf
-docs/*Resume*.pdf
 
-docs/Case_Study*.pdf
+# planning notes and source materials (local only; may name confidential clients)
+docs/
