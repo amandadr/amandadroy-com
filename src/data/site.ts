@@ -11,7 +11,7 @@ export const LOCATION = "Souris, Prince Edward Island, Canada";
 export const PERSON_ID = `${SITE_URL}/#person`;
 
 /** Stable sitemap / freshness date — bump when major public content changes. */
-export const SITE_CONTENT_UPDATED = "2026-11-28";
+export const SITE_CONTENT_UPDATED = "2026-11-30";
 
 export const SOCIAL = {
   github: "https://github.com/amandadr",

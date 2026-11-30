@@ -54,9 +54,9 @@ export const experience: ExperienceItem[] = [
         linkText: "technical SEO audits",
       },
       {
-        text: "**226%** average organic click growth across **18** B2B SaaS pages over six months",
+        text: "**226%** average organic click growth across **18** B2B SaaS client pages over six months",
         href: "/work/b2b-saas-organic-growth/",
-        linkText: "organic click growth",
+        linkText: "B2B SaaS client",
       },
       {
         text: "Configurable Python GSC reporting tool for page- and query-level comparisons",

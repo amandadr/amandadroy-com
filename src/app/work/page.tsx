@@ -27,7 +27,7 @@ export default function WorkIndexPage() {
       <Hero
         eyebrow="Work"
         headline="Work"
-        subtext="The same experience-owned records, cross-sectioned for hiring managers who know which capability they want to examine. Archive and lab experiments stay on Lab by default."
+        subtext="Start with B2B SaaS client and Good Robot Brewing—the highlight cases for leads. Everything else is experience-owned and filterable by focus. Archive and lab experiments stay on Lab by default."
       />
 
       <section

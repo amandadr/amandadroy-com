@@ -6,11 +6,20 @@ export const PUBLIC_METRICS: PublicMetric[] = [
     id: "saas-226",
     projectSlug: "b2b-saas-organic-growth",
     value: "226%",
-    label: "Average organic click growth",
-    scope: "18 written or refreshed SaaS pages",
-    period: "Six months",
+    label: "Average organic click growth · B2B SaaS client",
+    scope: "18 written or refreshed pages",
+    period: "Six months · Oct 2024–spring 2025",
     evidenceType: "measured",
-    limitation: "Mean across the measured set—not median, sitewide or causal proof",
+    limitation: "Mean across the measured set—not median, sitewide, revenue or causal proof",
+    href: "/work/b2b-saas-organic-growth/",
+  },
+  {
+    id: "saas-cluster",
+    projectSlug: "b2b-saas-organic-growth",
+    value: "+100%",
+    label: "Supporting cluster click growth",
+    scope: "14-page MoM comparison · separate from the 18-page set",
+    evidenceType: "measured",
     href: "/work/b2b-saas-organic-growth/",
   },
   {
@@ -94,8 +103,13 @@ export function getMetrics(ids: string[]): PublicMetric[] {
 export const HOME_METRICS: SiteMetric[] = [
   {
     value: "226%",
-    label: "Avg. click growth · 18 SaaS pages · 6 months",
+    label: "Avg. click growth · B2B SaaS client · 18 pages · 6 months",
     href: "/work/b2b-saas-organic-growth/",
+  },
+  {
+    value: "40+",
+    label: "Products live · Good Robot · 3 fulfillment paths",
+    href: "/work/good-robot-brewing/",
   },
   {
     value: "Up to 12 hrs",
@@ -106,10 +120,5 @@ export const HOME_METRICS: SiteMetric[] = [
     value: "50+",
     label: "Technical SEO audits · agency & consulting",
     href: "/work/technical-audit-methodology/",
-  },
-  {
-    value: "~3×",
-    label: "Editorial capacity · human-reviewed workflow",
-    href: "/work/editorial-workflow-automation/",
   },
 ];

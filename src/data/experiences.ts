@@ -11,9 +11,9 @@ export const experiences: ExperienceRecord[] = [
     featured: true,
     ctaLabel: "Explore MacMillan Search",
     summary:
-      "Agency SEO across concurrent B2B SaaS, marketplace, AI and enterprise accounts—technical audits, reusable reporting, content collaboration and implementation QA after promotion into the specialist role.",
+      "Agency SEO across concurrent SaaS, marketplace, AI and enterprise accounts—highlighted by B2B SaaS client organic growth, plus technical audits, reusable reporting and implementation QA after promotion into the specialist role.",
     narrative:
-      "I joined as an Automation Engineer building reporting and workflow tools, then moved into SEO Specialist delivery: investigating crawl and rendering issues, prioritizing fixes developers could schedule, and keeping measurement honest for client stakeholders.",
+      "I joined as an Automation Engineer building reporting and workflow tools, then moved into SEO Specialist delivery: investigating crawl and rendering issues, prioritizing fixes developers could schedule, and keeping measurement honest for client stakeholders. The clearest growth story is B2B SaaS client.",
     progression: [
       {
         title: "Automation Engineer",
@@ -23,7 +23,7 @@ export const experiences: ExperienceRecord[] = [
       {
         title: "SEO Specialist",
         description:
-          "Technical ownership, recommendations, recurring measurement, content collaboration, client-facing reports and implementation QA across concurrent accounts.",
+          "Technical ownership, recommendations, recurring measurement, content collaboration, client-facing reports and implementation QA across concurrent accounts—including B2B SaaS client.",
       },
     ],
     groups: [
@@ -43,7 +43,7 @@ export const experiences: ExperienceRecord[] = [
         projectSlugs: ["seo-rankings-report", "technical-audit-methodology"],
       },
     ],
-    featuredMetricIds: ["saas-226", "audits-50", "editorial-3x", "migration-224"],
+    featuredMetricIds: ["saas-226", "saas-cluster", "audits-50", "editorial-3x"],
     relatedExperienceIds: ["manny-roy-consulting", "applied-ai-education"],
   },
   {

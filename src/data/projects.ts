@@ -27,7 +27,7 @@ const catalog: Project[] = [
     summary:
       "A Python CLI that pulls Google Search Console data and compares two periods so SEO teams can see which pages and queries gained or lost clicks—without rebuilding the same spreadsheet every week.",
     overview:
-      "At MacMillan Search, recurring performance reviews meant rebuilding the same Search Console comparisons by hand. This tool automates that assembly so analysts spend time on interpretation instead of exports.\\n\\nIt ran beside organic growth work for a Canadian HR/payroll SaaS platform. The 226% average click increase across 18 pages belongs to that engagement; this tool is the measurement workflow that made the monthly review repeatable. Full case study: B2B SaaS organic growth.",
+      "At MacMillan Search, recurring performance reviews meant rebuilding the same Search Console comparisons by hand. This tool automates that assembly so analysts spend time on interpretation instead of exports.\\n\\nIt ran beside B2B SaaS client organic growth work. The 226% average click increase across 18 pages belongs to that engagement; this tool is the measurement workflow that made the monthly review repeatable.",
     category: "tools",
     depth: "case-study",
     role: "Developer / SEO Specialist",
@@ -43,8 +43,8 @@ const catalog: Project[] = [
     ],
     capabilities: ["technical-search", "data-automation"],
     featured: true,
-    featuredRank: 1,
-    editorialRank: 1,
+    featuredRank: 3,
+    editorialRank: 3,
     presentation: "flagship",
     engagementType: "open-source",
     deliveryStatus: "live",
@@ -70,7 +70,7 @@ const catalog: Project[] = [
       implementation:
         "The tool authenticates with OAuth 2.0, accepts domain or URL-prefix properties, compares a current window against a previous window and ranks pages by click delta. Query-level drilldowns show which terms drove the change. Optional filters cover non-branded analysis, country, device and URL patterns. Results export as Markdown reports, JSON, CSV or Google Sheets. Caching with TTL and optional Docker packaging keep repeated runs practical for agency cadence.",
       outcome:
-        "A reusable winners-and-losers workflow. Source code is public; client property data stays out of the repository. Growth outcomes from pages optimized with this loop are documented separately in the B2B SaaS case study.",
+        "A reusable winners-and-losers workflow. Source code is public; client property data stays out of the repository. Growth outcomes from pages optimized with this loop are documented separately in the B2B SaaS client case study.",
     },
     blocks: [
       {
@@ -104,30 +104,31 @@ const catalog: Project[] = [
   {
     slug: "good-robot-brewing",
     title: "Good Robot Brewing",
-    headline: "Modernizing a multi-location brewery on WordPress and WooCommerce",
+    headline: "Translating technical SEO into commercial website architecture",
     year: "2026",
-    eyebrow: "Consulting · Commerce architecture",
+    eyebrow: "Manny Roy Consulting · with Differo · Live",
     summary:
-      "Website modernization and e-commerce infrastructure for a multi-location brewery—SEO-driven information architecture, custom plugins, fulfillment paths, UX experiments and launch QA.",
+      "SEO-informed modernization for Good Robot Brewing—information architecture, WooCommerce, multi-origin WordPress, custom plugins and launch QA that turned an e-commerce brief into a durable commercial platform.",
     overview:
-      "What started as an e-commerce proposal with Differo became a full modernization: SEO-driven information architecture, URL migration, events overhaul, UX experimentation and the integrations that keep products, payments and fulfillment honest.\\n\\nThe live surface spans two WordPress origins, more than forty products and three fulfillment paths—plus DNS/CDN, payments, data mapping and launch QA.",
+      "Good Robot’s planned e-commerce launch exposed wider limits in its digital infrastructure. What began as a shop initiative became a full modernization informed by a technical and competitive SEO audit, existing organic performance, UX assessment and the marketing team’s brand goals.\\n\\nI led technical investigation, architecture and implementation with Differo (lead graphic design) and Good Robot’s marketing team. Launch: August 2026.",
     category: "professional",
     depth: "case-study",
-    role: "Technical lead",
-    context: "Manny Roy Consulting · with Differo",
-    status: "Live commercial site",
+    role: "Technical SEO Lead, Solutions Architect & Developer",
+    context: "Manny Roy Consulting · Differo · Good Robot Brewing",
+    status: "Live · Launched August 2026",
     technologies: [
       "WordPress",
       "WooCommerce",
       "Custom plugins",
       "DNS/CDN",
       "Technical SEO",
+      "Structured data",
       "A/B testing",
     ],
     capabilities: ["web-engineering", "technical-search"],
     featured: true,
-    featuredRank: 4,
-    editorialRank: 4,
+    featuredRank: 2,
+    editorialRank: 2,
     presentation: "flagship",
     engagementType: "consulting",
     deliveryStatus: "live",
@@ -135,44 +136,80 @@ const catalog: Project[] = [
     relatedProjectSlugs: ["wordpress-venue-management", "woo-trexity"],
     mrcUrl: "https://www.mannyroy.com/",
     outcomes: [
-      "SEO-driven information architecture and URL migration strategy before launch",
-      "Custom plugins across 2 WordPress origins, 40+ products and 3 fulfillment paths",
-      "UX experimentation coordinated with architecture and launch QA—not a post-launch cosmetic track",
+      "40+ products on a custom WooCommerce catalogue with Product structured data",
+      "3 fulfillment pathways: pickup, Trexity local delivery and national shipping via Shippo",
+      "2 WordPress origins coordinated through custom DNS and content-delivery architecture",
+      "3 custom plugins: events/venues, Trexity delivery automation and shipping rules",
+      "SEO, accessibility and performance requirements built into templates before launch—not deferred remediation",
     ],
     caseStudy: {
       problem:
-        "The brewery needed a commerce and content platform that could absorb products, locations, events and marketing without a fragile one-off stack—or a theme swap that left search and fulfillment untouched.",
+        "Branded search was strong, but non-branded local competition was harder. The site had to serve brewery visitors, event attendees, shoppers and wholesale partners—while the existing theme struggled with accessibility, performance, metadata and usability. Dropping in a shop alone would have added commerce without fixing the foundations.",
       constraints:
-        "Existing brand and ops requirements, multiple fulfillment paths, migration risk, third-party integrations and a site the client could run after launch.",
+        "Protect existing organic visibility, respect marketing’s creative vision, coordinate two WordPress origins, stay within launch budget and keep the first phase independently functional if later phases were cut.",
       responsibility:
-        "Led SEO-driven information architecture, URL migration, events overhaul, UX/A/B work, custom WordPress plugins, integrations, data mapping, DNS/CDN, payment coordination and technical QA through launch.",
+        "Sole technical authority across SEO, accessibility, development, infrastructure and commercial functionality—from audit through architecture, plugins, DNS/CDN, migration and journey-wide QA—in collaboration with Differo and the client marketing team.",
       alternatives:
-        "A full custom storefront would have been expensive to maintain. A hosted SaaS storefront would have fought WordPress content operations. A theme-only refresh would not have fixed URL, events or fulfillment architecture.",
+        "A proprietary hosted commerce platform would have been faster to stand up but weaker for product data control, integrations and technical SEO. A theme-only refresh would not have fixed discovery, events or fulfillment. Deferring SEO until after launch would have meant remediating pages one by one.",
       choice:
-        "Evolve WordPress/WooCommerce with deliberate content models, custom plugins where integrations demanded it, and a migration plan that handled search and redirects before launch.",
+        "WooCommerce for ownership and extensibility; Defend / Adapt / Defer decisioning so critical search, migration, accessibility and commerce requirements stayed non-negotiable while creative direction remained the client’s; build SEO into publishing templates and plugins rather than as a post-launch checklist.",
       implementation:
-        "Mapped dependencies across two WordPress origins, forty-plus products and three fulfillment paths. Venue and events work reused patterns later packaged in the WordPress Venue Management plugin. Delivery booking for eligible WooCommerce orders was handled through the Trexity integration. UX experiments sat next to information architecture—templates and conversion paths were tested as part of modernization, not after.",
+        "Turned audit findings into IA: retired the beverage-list pattern for a real catalogue; elevated locations and menus for local discovery; gave The Beverage Factory wholesale operation structured presence without collapsing brand identity. Designed intent-driven page types (home, locations/menus, events, catalogue, wholesale). Implemented multi-origin DNS so the redesigned marketing homepage could be served from the commerce deployment with careful cross-domain navigation, indexation and sitemaps. Shipped venue/event publishing with Event structured data, Trexity delivery automation and Shippo shipping rules. Fuzzy-matched old catalogue URLs to new products or the shop. Validated navigation, metadata, redirects, checkout and fulfillment together—including cases where caching/CDN choices could hurt dynamic commerce.",
       outcome:
-        "A launched commercial platform with clearer boundaries between content, commerce and fulfillment, and a migration that treated redirects as launch work.",
+        "August 2026 launch delivered commercial capabilities and architectural improvements in one phase. Later modernization phases were curtailed by budget; post-launch organic performance, conversion rates and long-term savings were not measured in my engagement. The return is delivered platform, IA and reusable publishing infrastructure—not an estimated traffic or revenue lift.",
     },
     blocks: [
       {
-        type: "prose",
-        heading: "Why e-commerce forced a broader modernization",
-        body:
-          "Selling online exposed every weak seam in the existing sites: inconsistent URL patterns, events that did not match how venues actually run programmes, and fulfillment rules that lived in people’s heads. Fixing checkout alone would have left search and content operations broken.",
+        type: "table",
+        heading: "Business objectives → delivered outcomes",
+        headers: ["Business objective", "Delivered outcome"],
+        rows: [
+          [
+            "Organic acquisition",
+            "Search-informed architecture, metadata, structured data and indexation improvements",
+          ],
+          [
+            "Local discovery",
+            "Greater prominence of locations, menus and hospitality experiences",
+          ],
+          [
+            "Brand representation",
+            "Retail, hospitality, events and wholesale reflected in IA",
+          ],
+          [
+            "E-commerce",
+            "40+ products and three fulfillment pathways",
+          ],
+          [
+            "Publishing efficiency",
+            "Programmatic events management and reusable templates",
+          ],
+          [
+            "Long-term ownership",
+            "Extensible commerce stack with less reliance on proprietary platforms",
+          ],
+        ],
       },
       {
         type: "steps",
-        heading: "Dependencies that had to move together",
+        heading: "Defend · Adapt · Defer",
         items: [
-          "Information architecture and redirects planned before content cutover.",
-          "Product and fulfillment data mapped across two WordPress origins.",
-          "Events/venues handled with structured data and calendar rules (see Venue Management).",
-          "Paid-order delivery booking written back to WooCommerce (see WooCommerce to Trexity).",
-          "DNS/CDN and payments coordinated so launch did not strand live traffic.",
-          "UI/UX experiments run against the same templates shipping to production.",
+          "Defend: search visibility, migration integrity, accessibility and reliable commercial functionality.",
+          "Adapt: recommendations where another implementation still met the technical goal and stakeholder preference.",
+          "Defer: valuable improvements that were not essential to launch or available budget.",
         ],
+      },
+      {
+        type: "prose",
+        heading: "Information architecture from SEO findings",
+        body:
+          "Search volume and existing rankings informed the redesign; they did not dictate it. Product discovery moved from a beverage list into a purchase-ready catalogue. Local pages gained structural weight for non-branded competition. Wholesale (The Beverage Factory) entered the IA as its own B2B story with cross-domain relationships handled deliberately.\\n\\nMigration treated redirects as launch work—including fuzzy matching from old catalogue URLs.",
+      },
+      {
+        type: "prose",
+        heading: "Supporting artifacts",
+        body:
+          "WordPress Venue Management and the WooCommerce–Trexity integration are public technical artifacts from this engagement. Read them as children of this case, not separate client wins.",
       },
     ],
   },
@@ -538,7 +575,7 @@ const catalog: Project[] = [
         type: "prose",
         heading: "Working at portfolio scale",
         body:
-          "Several accounts were multi-site or multi-location properties where the interesting risk lived in shared templates, faceted paths and incomplete internal linking—not in any single URL. The useful response was the same loop documented in the audit methodology: investigate at crawl scale, prioritize what engineering can actually schedule, and report what still needs work separately from what already passed.\\n\\nConcrete investigations with stronger evidence live on Marketplace rendering and Enterprise migration QA. Organic growth measurement lives on B2B SaaS organic growth and SEO Rankings Report. Editorial automation with a clear throughput metric lives on Human-reviewed AI editorial automation.",
+          "Several accounts were multi-site or multi-location properties where the interesting risk lived in shared templates, faceted paths and incomplete internal linking—not in any single URL. The useful response was the same loop documented in the audit methodology: investigate at crawl scale, prioritize what engineering can actually schedule, and report what still needs work separately from what already passed.\\n\\nConcrete investigations with stronger evidence live on Marketplace rendering and Enterprise migration QA. Organic growth measurement lives on B2B SaaS client and SEO Rankings Report. Editorial automation with a clear throughput metric lives on Human-reviewed AI editorial automation.",
       },
       {
         type: "table",
@@ -898,8 +935,8 @@ export function getFeaturedProjects(): Project[] {
 /** Homepage selected-work set (spec §4.1). */
 export function getHomeSelectedWork(): Project[] {
   const preferred = [
-    "b2b-saas-organic-growth",
     "good-robot-brewing",
+    "b2b-saas-organic-growth",
     "seo-rankings-report",
     "editorial-workflow-automation",
   ];

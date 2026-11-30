@@ -107,7 +107,7 @@ export default function HomePage() {
           <SectionHeader
             heading="Selected work"
             headingId="home-selected-work"
-            intro="Four evidence cards with parent context on every row."
+            intro="Start with Good Robot and B2B SaaS client—the two cases I send leads to first."
             layout="split"
             linkHref="/work/"
             linkText="Browse all work"
@@ -129,7 +129,7 @@ export default function HomePage() {
           <SectionHeader
             heading="Curiosity, clarity and useful systems"
             headingId="home-closing"
-            intro="I care about puzzles, accessible knowledge, autonomy and making other people's work easier—details live on About."
+            intro="I care about puzzles, accessible knowledge, autonomy and making other people's work easier."
             spacing="tight"
           />
           <div className="mrc-cluster">
