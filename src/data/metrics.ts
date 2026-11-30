@@ -7,7 +7,7 @@ export const PUBLIC_METRICS: PublicMetric[] = [
     projectSlug: "b2b-saas-organic-growth",
     value: "226%",
     label: "Average organic click growth",
-    scope: "B2B SaaS client · 18 pages I wrote or refreshed · six months",
+    scope: "18 SaaS pages I wrote or refreshed · six months",
     period: "Six months · Oct 2024–spring 2025",
     evidenceType: "measured",
     limitation: "Mean across the measured 18-page set",
@@ -148,7 +148,7 @@ export function getMetrics(ids: string[]): PublicMetric[] {
 export const HOME_METRICS: SiteMetric[] = [
   {
     value: "226%",
-    label: "Avg. click growth · B2B SaaS client · 18 pages · 6 months",
+    label: "Avg. click growth · 18 SaaS pages · 6 months",
     href: "/work/b2b-saas-organic-growth/",
   },
   {

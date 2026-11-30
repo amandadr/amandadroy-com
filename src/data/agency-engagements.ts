@@ -72,17 +72,17 @@ export const agencyEngagements: Project[] = [
   },
   {
     slug: "b2b-saas-organic-growth",
-    title: "B2B SaaS client organic growth",
+    title: "B2B SaaS organic growth",
     headline: "226% organic click growth for a Canadian payroll platform",
     year: "2024–2025",
     code: "WORK / 011",
-    eyebrow: "MacMillan Search · B2B SaaS client",
+    eyebrow: "MacMillan Search · Agency engagement",
     summary:
-      "B2B SaaS client’s payroll page was losing to competitors with weaker domains. I rebuilt its internal link path, refreshed 18 pages and automated the measurement loop—lifting the product page onto Google’s first page and doubling clicks across its content cluster.",
+      "A Canadian payroll platform was losing its most valuable searches to competitors with weaker domains. I rebuilt its internal link path, refreshed 18 pages and automated the measurement loop—lifting the product page onto Google’s first page and doubling clicks across its content cluster.",
     category: "professional",
     depth: "case-study",
     role: "Technical SEO Specialist & Automation Engineer",
-    context: "MacMillan Search · B2B SaaS client",
+    context: "Agency engagement · Anonymized",
     status: "Delivered",
     technologies: [
       "Google Search Console",
@@ -100,7 +100,7 @@ export const agencyEngagements: Project[] = [
     presentation: "flagship",
     engagementType: "agency",
     deliveryStatus: "delivered",
-    visibility: "public",
+    visibility: "anonymized",
     relatedProjectSlugs: ["seo-rankings-report", "technical-audit-methodology"],
     highlightMetricIds: [
       "saas-226",
@@ -123,7 +123,7 @@ export const agencyEngagements: Project[] = [
     },
     caseStudy: {
       problem:
-        "B2B SaaS client sells HR and payroll software across Canada. Its domain and backlink profile were strong, yet competitors with weaker authority outranked its payroll product page for the searches that drive sales.\n\nThe gap was structural: how supporting pages connected to the product, how completely each page answered buyer intent, and how cleanly search engines could crawl the site.",
+        "The client sells HR and payroll software across Canada. Its domain and backlink profile were strong, yet competitors with weaker authority outranked its payroll product page for the searches that drive sales.\n\nThe gap was structural: how supporting pages connected to the product, how completely each page answered buyer intent, and how cleanly search engines could crawl the site.",
       responsibility:
         "**Technical SEO Specialist** on the MacMillan Search account, October 2024 to spring 2025. I owned technical health, competitive analysis, on-page writing and refreshes, internal linking, GTM and structured-data support, and the automated reporting that set each month’s priorities.",
       choice:

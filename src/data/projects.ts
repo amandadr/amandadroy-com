@@ -27,7 +27,7 @@ const catalog: Project[] = [
     summary:
       "A Python CLI that pulls Google Search Console data and compares two periods so SEO teams can see which pages and queries gained or lost clicks—without rebuilding the same spreadsheet every week.",
     overview:
-      "At MacMillan Search, recurring performance reviews meant rebuilding the same Search Console comparisons by hand. This tool automates that assembly so analysts spend time on interpretation instead of exports.\n\nIt ran beside B2B SaaS client organic growth work. The 226% average click increase across 18 pages belongs to that engagement; this tool is the measurement workflow that made the monthly review repeatable.",
+      "At MacMillan Search, recurring performance reviews meant rebuilding the same Search Console comparisons by hand. This tool automates that assembly so analysts spend time on interpretation instead of exports.\n\nIt ran beside organic growth work for a Canadian HR and payroll SaaS platform. The 226% average click increase across 18 pages belongs to that engagement; this tool is the measurement workflow that made the monthly review repeatable.",
     category: "tools",
     depth: "case-study",
     role: "Developer / SEO Specialist",
@@ -70,7 +70,7 @@ const catalog: Project[] = [
       implementation:
         "The tool authenticates with OAuth 2.0, accepts domain or URL-prefix properties, compares a current window against a previous window and ranks pages by click delta. Query-level drilldowns show which terms drove the change. Optional filters cover non-branded analysis, country, device and URL patterns. Results export as Markdown reports, JSON, CSV or Google Sheets. Caching with TTL and optional Docker packaging keep repeated runs practical for agency cadence.",
       outcome:
-        "A reusable winners-and-losers workflow. Source code is public; client property data stays out of the repository. Growth outcomes from pages optimized with this loop are documented separately in the B2B SaaS client case study.",
+        "A reusable winners-and-losers workflow. Source code is public; client property data stays out of the repository. Growth outcomes from pages optimized with this loop are documented separately in the B2B SaaS case study.",
     },
     blocks: [
       {
@@ -572,7 +572,7 @@ const catalog: Project[] = [
         type: "prose",
         heading: "Working at portfolio scale",
         body:
-          "Several accounts were multi-site or multi-location properties where the interesting risk lived in shared templates, faceted paths and incomplete internal linking—not in any single URL. The useful response was the same loop documented in the audit methodology: investigate at crawl scale, prioritize what engineering can actually schedule, and report what still needs work separately from what already passed.\n\nConcrete investigations with stronger evidence live on Marketplace rendering and Enterprise migration QA. Organic growth measurement lives on B2B SaaS client and SEO Rankings Report. Editorial automation with a clear throughput metric lives on Human-reviewed AI editorial automation.",
+          "Several accounts were multi-site or multi-location properties where the interesting risk lived in shared templates, faceted paths and incomplete internal linking—not in any single URL. The useful response was the same loop documented in the audit methodology: investigate at crawl scale, prioritize what engineering can actually schedule, and report what still needs work separately from what already passed.\n\nConcrete investigations with stronger evidence live on Marketplace rendering and Enterprise migration QA. Organic growth measurement lives on B2B SaaS organic growth and SEO Rankings Report. Editorial automation with a clear throughput metric lives on Human-reviewed AI editorial automation.",
       },
       {
         type: "table",

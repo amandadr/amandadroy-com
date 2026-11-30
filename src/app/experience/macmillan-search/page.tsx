@@ -96,7 +96,7 @@ export default function MacMillanExperiencePage() {
           <SectionHeader
             heading="Client engagements"
             headingId="engagements-heading"
-            intro="B2B SaaS client is named. Other accounts stay anonymized. Each card links to the full case study."
+            intro="Client names stay confidential. Each card links to the full case study."
             spacing="tight"
           />
           {experience.groups

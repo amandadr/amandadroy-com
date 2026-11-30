@@ -107,7 +107,7 @@ export default function HomePage() {
           <SectionHeader
             heading="Selected work"
             headingId="home-selected-work"
-            intro="Start with Good Robot and B2B SaaS client—the two cases I send leads to first."
+            intro="Start with Good Robot Brewing and B2B SaaS organic growth—the two cases I send leads to first."
             layout="split"
             linkHref="/work/"
             linkText="Browse all work"
